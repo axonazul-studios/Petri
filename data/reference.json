@@ -1,0 +1,104 @@
+{
+ "descripcion": "Resultados de la simulación en Python (b_subtilis). Las pruebas unitarias de SimCore deben reproducirlos con tolerancia ±0,3 días.",
+ "b_subtilis": [
+  {
+   "patron": "3 visitas al día",
+   "dias_por_etapa": {
+    "1": 0.9,
+    "2": 2.7,
+    "3": 4.4,
+    "4": 6.7,
+    "5": 8.8
+   },
+   "latencias": 0
+  },
+  {
+   "patron": "2 visitas al día",
+   "dias_por_etapa": {
+    "1": 1.0,
+    "2": 3.0,
+    "3": 4.9,
+    "4": 7.2,
+    "5": 9.4
+   },
+   "latencias": 0
+  },
+  {
+   "patron": "1 visita al día",
+   "dias_por_etapa": {
+    "1": 1.9,
+    "2": 5.2,
+    "3": 8.9,
+    "4": 12.1,
+    "5": 15.3
+   },
+   "latencias": 10
+  },
+  {
+   "patron": "Fin de semana fuera (48 h)",
+   "dias_por_etapa": {
+    "1": 0.9,
+    "2": 2.7,
+    "3": 6.4,
+    "4": 8.6,
+    "5": 10.8
+   },
+   "latencias": 1
+  },
+  {
+   "patron": "5 días en el refrigerador",
+   "dias_por_etapa": {
+    "1": 0.9,
+    "2": 2.7,
+    "3": 9.4,
+    "4": 11.7,
+    "5": 13.8
+   },
+   "latencias": 0
+  }
+ ],
+ "por_especie": [
+  {
+   "especie": "Escherichia coli K-12",
+   "duplicacion_juego": "5.6 h",
+   "madura_3_visitas": "8.3 días",
+   "madura_1_visita": "15.2 días",
+   "latencias_1_visita": "11"
+  },
+  {
+   "especie": "Bacillus subtilis",
+   "duplicacion_juego": "6.1 h",
+   "madura_3_visitas": "8.8 días",
+   "madura_1_visita": "15.3 días",
+   "latencias_1_visita": "10"
+  },
+  {
+   "especie": "Saccharomyces cerevisiae",
+   "duplicacion_juego": "7.6 h",
+   "madura_3_visitas": "10.9 días",
+   "madura_1_visita": "15.8 días",
+   "latencias_1_visita": "5"
+  },
+  {
+   "especie": "Aliivibrio fischeri",
+   "duplicacion_juego": "6.6 h",
+   "madura_3_visitas": "9.6 días",
+   "madura_1_visita": "15.4 días",
+   "latencias_1_visita": "8"
+  },
+  {
+   "especie": "Chlamydomonas reinhardtii",
+   "duplicacion_juego": "10.6 h",
+   "madura_3_visitas": "15.0 días",
+   "madura_1_visita": "17.9 días",
+   "latencias_1_visita": "0"
+  },
+  {
+   "especie": "Volvox carteri",
+   "duplicacion_juego": "12.0 h",
+   "madura_3_visitas": "17.4 días",
+   "madura_1_visita": "19.3 días",
+   "latencias_1_visita": "0"
+  }
+ ]
+}

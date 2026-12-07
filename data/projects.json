@@ -1,0 +1,121 @@
+[
+ {
+  "nombre": "Pan casero",
+  "reto": "S. cerevisiae en etapa 3 con pH 5",
+  "recompensa": "Medio MRS + lactobacilo",
+  "id": "pan_casero",
+  "tipo": "etapa",
+  "especie": "s_cerevisiae",
+  "etapa": 3,
+  "ph": 5.0,
+  "premio": {
+   "creditos": 150,
+   "nota": "Medio MRS y lactobacilo llegan en la versión 1.0"
+  },
+  "en_juego": true
+ },
+ {
+  "nombre": "Luz en la oscuridad",
+  "reto": "B. subtilis en etapa 4",
+  "recompensa": "A. fischeri",
+  "id": "luz_oscuridad",
+  "tipo": "etapa",
+  "especie": "b_subtilis",
+  "etapa": 4,
+  "premio": {
+   "especie": "a_fischeri",
+   "medio": "marino"
+  },
+  "en_juego": true
+ },
+ {
+  "nombre": "Fototaxis",
+  "reto": "Que el alga siga la luz 10 s",
+  "recompensa": "Lámpara nivel 2",
+  "id": "fototaxis",
+  "tipo": "fototaxis",
+  "especie": "c_reinhardtii",
+  "segundos": 10,
+  "premio": {
+   "equipo": "lampara",
+   "nivel": 2
+  },
+  "en_juego": true
+ },
+ {
+  "nombre": "Pepinillos",
+  "reto": "Lactobacilo baja el pH a 4",
+  "recompensa": "Gen crtEBI",
+  "id": "pepinillos",
+  "tipo": "pendiente",
+  "en_juego": false
+ },
+ {
+  "nombre": "Salina rosa",
+  "reto": "Arquea con 22 % de sal",
+  "recompensa": "Microscopio de contraste de fases",
+  "id": "salina_rosa",
+  "tipo": "pendiente",
+  "en_juego": false
+ },
+ {
+  "nombre": "Superalimento",
+  "reto": "Espirulina a pH 10",
+  "recompensa": "Medio Zarrouk extra",
+  "id": "superalimento",
+  "tipo": "pendiente",
+  "en_juego": false
+ },
+ {
+  "nombre": "Cazador microscópico",
+  "reto": "Paramecio se come 3 cepas de tu banco",
+  "recompensa": "Lámina «Vacuolas»",
+  "id": "cazador_microscpico",
+  "tipo": "pendiente",
+  "en_juego": false
+ },
+ {
+  "nombre": "PCR en clase",
+  "reto": "Termófila a 70 °C",
+  "recompensa": "Gen bla",
+  "id": "pcr_en_clase",
+  "tipo": "pendiente",
+  "en_juego": false
+ },
+ {
+  "nombre": "Pintar con microbios",
+  "reto": "Pintar una placa con 3 pigmentos",
+  "recompensa": "Arte en agar",
+  "id": "pintar_con_microbios",
+  "tipo": "pendiente",
+  "en_juego": false
+ },
+ {
+  "nombre": "Sobreviviente",
+  "reto": "Deinococcus resiste un evento de radiación",
+  "recompensa": "Título «Indestructible»",
+  "id": "sobreviviente",
+  "tipo": "pendiente",
+  "en_juego": false
+ },
+ {
+  "nombre": "Laberinto",
+  "reto": "Physarum llega a la avena",
+  "recompensa": "Lámina «Inteligencia sin cerebro»",
+  "id": "laberinto",
+  "tipo": "pendiente",
+  "en_juego": false
+ },
+ {
+  "nombre": "Colección completa",
+  "reto": "16 cepas en el banco",
+  "recompensa": "Bata dorada (cosmético)",
+  "id": "coleccion",
+  "tipo": "banco",
+  "cantidad": 16,
+  "premio": {
+   "titulo": "Bata dorada"
+  },
+  "en_juego": true
+ }
+]

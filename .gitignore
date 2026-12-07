@@ -1,0 +1,17 @@
+# Caché de Godot (se regenera)
+.godot/
+*.tmp
+
+# Compilaciones
+build/
+*.apk
+*.aab
+
+# Llaves de firma: nunca al repositorio
+*.keystore
+*.jks
+.firma/
+
+# Python
+__pycache__/
+*.pyc

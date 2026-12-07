@@ -1,0 +1,142 @@
+[
+ {
+  "id": "lb",
+  "nombre": "LB",
+  "para": "Bacterias en general",
+  "version": "mvp",
+  "ph": 7.0,
+  "sal": 1.0,
+  "color": "#E6D3A3",
+  "nota": "LB Miller: 10 g/L de NaCl (aprox. 1 %)"
+ },
+ {
+  "id": "ypd",
+  "nombre": "YPD",
+  "para": "Levaduras",
+  "version": "mvp",
+  "ph": 6.5,
+  "sal": 0.0,
+  "color": "#E8D9B5",
+  "nota": "pH aprox."
+ },
+ {
+  "id": "tap",
+  "nombre": "TAP",
+  "para": "Algas verdes",
+  "version": "mvp",
+  "ph": 7.0,
+  "sal": 0.0,
+  "color": "#DCE6C8",
+  "nota": "pH aprox."
+ },
+ {
+  "id": "marino",
+  "nombre": "Medio marino",
+  "para": "A. fischeri",
+  "version": "mvp",
+  "ph": 7.5,
+  "sal": 2.5,
+  "color": "#D6E2DC",
+  "nota": "Sal y pH aprox. dentro del rango de A. fischeri"
+ },
+ {
+  "id": "mrs",
+  "nombre": "MRS",
+  "para": "Lactobacilos",
+  "version": "v1",
+  "ph": null,
+  "sal": null,
+  "color": "#E6D3A3",
+  "nota": "pendiente"
+ },
+ {
+  "id": "halofilo",
+  "nombre": "Medio halófilo",
+  "para": "Arquea de las salinas",
+  "version": "v1",
+  "ph": null,
+  "sal": null,
+  "color": "#E6D3A3",
+  "nota": "pendiente"
+ },
+ {
+  "id": "zarrouk",
+  "nombre": "Zarrouk",
+  "para": "Espirulina",
+  "version": "v1",
+  "ph": null,
+  "sal": null,
+  "color": "#E6D3A3",
+  "nota": "pendiente"
+ },
+ {
+  "id": "euglena",
+  "nombre": "Medio Euglena",
+  "para": "Euglena",
+  "version": "v1",
+  "ph": null,
+  "sal": null,
+  "color": "#E6D3A3",
+  "nota": "pendiente"
+ },
+ {
+  "id": "infusion",
+  "nombre": "Infusión + presas",
+  "para": "Paramecio (comida: tu banco de cepas)",
+  "version": "v1",
+  "ph": null,
+  "sal": null,
+  "color": "#E6D3A3",
+  "nota": "pendiente"
+ },
+ {
+  "id": "soya_manitol",
+  "nombre": "Soya-manitol",
+  "para": "Estreptomiceto",
+  "version": "despues",
+  "ph": null,
+  "sal": null,
+  "color": "#E6D3A3",
+  "nota": "pendiente"
+ },
+ {
+  "id": "r2a",
+  "nombre": "R2A",
+  "para": "Bacteria violeta",
+  "version": "despues",
+  "ph": null,
+  "sal": null,
+  "color": "#E6D3A3",
+  "nota": "pendiente"
+ },
+ {
+  "id": "thermus",
+  "nombre": "Medio Thermus",
+  "para": "Termófilas",
+  "version": "despues",
+  "ph": null,
+  "sal": null,
+  "color": "#E6D3A3",
+  "nota": "pendiente"
+ },
+ {
+  "id": "tgy",
+  "nombre": "TGY",
+  "para": "Deinococcus",
+  "version": "despues",
+  "ph": null,
+  "sal": null,
+  "color": "#E6D3A3",
+  "nota": "pendiente"
+ },
+ {
+  "id": "avena",
+  "nombre": "Avena en agar",
+  "para": "Physarum",
+  "version": "despues",
+  "ph": null,
+  "sal": null,
+  "color": "#E6D3A3",
+  "nota": "pendiente"
+ }
+]

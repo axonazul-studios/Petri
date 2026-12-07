@@ -1,0 +1,92 @@
+[
+ {
+  "id": "moho",
+  "nombre": "Contaminación por moho",
+  "que_pasa": "Mancha verde-azul en el borde",
+  "como_se_resuelve": "Retirar con el asa en 2 h o resembrar; ficha sobre el descubrimiento de la penicilina",
+  "en_juego": true,
+  "aleatorio": true,
+  "atlas": "atl_penicilina"
+ },
+ {
+  "id": "intrusas",
+  "nombre": "Colonias intrusas",
+  "que_pasa": "Colonias blancas que no son tuyas",
+  "como_se_resuelve": "Resembrar desde la zona limpia",
+  "en_juego": true,
+  "aleatorio": true,
+  "atlas": ""
+ },
+ {
+  "id": "fago",
+  "nombre": "Bacteriófago",
+  "que_pasa": "Calvas (placas) en la colonia",
+  "como_se_resuelve": "Resembrar; ficha sobre la terapia con fagos",
+  "en_juego": true,
+  "aleatorio": true,
+  "atlas": "atl_fagos"
+ },
+ {
+  "id": "apagon",
+  "nombre": "Apagón",
+  "que_pasa": "La incubadora se enfría 3 h",
+  "como_se_resuelve": "Incubadora nivel 3+ lo evita; si no, ajustar",
+  "en_juego": true,
+  "aleatorio": true,
+  "atlas": ""
+ },
+ {
+  "id": "ola_calor",
+  "nombre": "Ola de calor",
+  "que_pasa": "El laboratorio sube a 32 °C un día",
+  "como_se_resuelve": "Bajar la perilla o refrigerar",
+  "en_juego": true,
+  "aleatorio": true,
+  "atlas": ""
+ },
+ {
+  "id": "desecacion",
+  "nombre": "Desecación",
+  "que_pasa": "El agar se seca",
+  "como_se_resuelve": "Agregar medio o agua estéril",
+  "en_juego": true,
+  "aleatorio": true,
+  "atlas": ""
+ },
+ {
+  "id": "esporulacion",
+  "nombre": "Esporulación masiva",
+  "que_pasa": "B. subtilis forma esporas aunque esté bien",
+  "como_se_resuelve": "Explica la respuesta al estrés; germina sola",
+  "en_juego": true,
+  "aleatorio": true,
+  "atlas": "atl_endospora"
+ },
+ {
+  "id": "quorum",
+  "nombre": "Quórum",
+  "que_pasa": "A. fischeri brilla por primera vez",
+  "como_se_resuelve": "Fotografiar a oscuras: lámina especial",
+  "en_juego": true,
+  "aleatorio": false,
+  "atlas": "atl_quorum"
+ },
+ {
+  "id": "visita",
+  "nombre": "Visita de la Dra. Ochoa",
+  "que_pasa": "Una investigadora pide una muestra",
+  "como_se_resuelve": "Proyecto especial con premio grande",
+  "en_juego": false,
+  "aleatorio": false,
+  "atlas": ""
+ },
+ {
+  "id": "feria",
+  "nombre": "Feria de ciencias",
+  "que_pasa": "Evento mensual",
+  "como_se_resuelve": "Exponer la mejor lámina; premio cosmético",
+  "en_juego": false,
+  "aleatorio": false,
+  "atlas": ""
+ }
+]

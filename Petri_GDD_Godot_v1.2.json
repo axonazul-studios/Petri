@@ -1,0 +1,1823 @@
+{
+  "meta": {
+    "documento": "Petri · GDD para Claude Code",
+    "version": "1.2-godot",
+    "fecha": "2026-12-07",
+    "idioma_textos": "es-MX",
+    "fuente": "Petri_GDD_v1.2_Godot.pdf + prueba de estilos (lienzo de diseño)",
+    "ids": "snake_case ASCII; estables; usar como claves en código y datos",
+    "como_usar": [
+      "Leer primero 'instrucciones_para_claude_code' y 'tecnico_godot'.",
+      "Las tablas (especies, medios, equipo, genes, mutaciones, eventos, proyectos) son la fuente de verdad: exportarlas a res://data/*.json.",
+      "Todo valor biológico es aproximado y debe pasar revisión científica ('revision_cientifica'). No inventar datos: si falta uno, marcarlo 'pendiente'.",
+      "'version': MVP = lanzamiento suave; 1.0 = lanzamiento global; Después = actualizaciones."
+    ],
+    "fuera_de_alcance": [
+      "PC y consolas",
+      "anuncios",
+      "moneda premium",
+      "servidores o chat"
+    ]
+  },
+  "resumen": {
+    "pitch": "Mascota digital para celular: adoptas un microorganismo real e inofensivo y lo cuidas en su caja de Petri. Crece según su biología real (modelo cardinal + Monod) hasta formar una colonia madura que se criopreserva en tu banco de cepas. Si lo descuidas no muere: forma su estructura de latencia real.",
+    "gancho": "Tu mascota vive en una caja de Petri.",
+    "decisiones": [
+      {
+        "tema": "Nombre",
+        "decision": "Petri (juego de palabras: «pet» + caja de Petri). Alternativas: Mi Cultivo, Placa, Microcuido. Verificar marca y tiendas"
+      },
+      {
+        "tema": "Género",
+        "decision": "Mascota digital (tipo Tamagotchi) con simulación real de crecimiento microbiano; sesiones cortas varias veces al día"
+      },
+      {
+        "tema": "Plataforma",
+        "decision": "Solo celular: Android (desde Android 8, 2 GB de RAM) y iOS 15+. Vertical, una mano. Sin versión de PC ni consola"
+      },
+      {
+        "tema": "Gancho",
+        "decision": "«Tu mascota vive en una caja de Petri: aliméntala, cuida su medio y mírala dividirse de verdad.»"
+      },
+      {
+        "tema": "Mascotas",
+        "decision": "16 microorganismos reales e inofensivos (nivel de bioseguridad 1): bacterias, una arquea, levadura, algas y protistas. 4 en el lanzamiento suave, 10 en la 1.0"
+      },
+      {
+        "tema": "Regla científica",
+        "decision": "La mascota crece según su curva real de crecimiento y su tolerancia real a temperatura, pH, sal, oxígeno y luz (modelo cardinal + Monod)"
+      },
+      {
+        "tema": "Sin muerte",
+        "decision": "Si la descuidas forma su estructura de latencia real (endospora, quiste, esclerocio…) y revive al cuidarla. Refrigerador para pausar hasta 7 días"
+      },
+      {
+        "tema": "Arte",
+        "decision": "Estilo lámina de libro de biología: tinta sepia, aguada de acuarela, cortes con etiquetas y barra de escala. Sin caras de caricatura"
+      },
+      {
+        "tema": "Monetización",
+        "decision": "Gratis. Sin anuncios, sin energía, sin cajas de botín, sin suscripción. Compra única Laboratorio completo (99 MXN / 4,99 USD) y paquetes cosméticos (29–59 MXN)"
+      },
+      {
+        "tema": "Motor",
+        "decision": "Godot 4.7 (GDScript con tipado estático), renderizador Mobile; simulación determinista que se calcula al abrir la app"
+      },
+      {
+        "tema": "Idiomas",
+        "decision": "Español de México en el lanzamiento suave; inglés y portugués de Brasil en la 1.0"
+      },
+      {
+        "tema": "Equipo y calendario",
+        "decision": "1 programador móvil + 1 ilustrador científico 2D + tú (diseño, QA y revisión científica). Lanzamiento suave semana 25; 1.0 global semana 40"
+      }
+    ],
+    "pilares": [
+      {
+        "pilar": "Vivo de verdad",
+        "verificacion": "Revisión científica de cada especie; 0 errores graves reportados"
+      },
+      {
+        "pilar": "Cuidar sin culpa",
+        "verificacion": "≥ 70 % de probadores dice que no estresa"
+      },
+      {
+        "pilar": "Hermoso como una lámina",
+        "verificacion": "La captura de la tienda se reconoce sin logo en 5 s"
+      },
+      {
+        "pilar": "Coleccionar y aprender",
+        "verificacion": "Jugadores de D30 completan ≥ 4 láminas"
+      }
+    ]
+  },
+  "mercado": {
+    "senales": [
+      {
+        "indicador": "Tamagotchi (Bandai)",
+        "valor": "100 M de unidades enviadas a julio de 2025; 30.º aniversario en noviembre de 2026",
+        "fuente": "Bandai Namco IR",
+        "confiabilidad": "Alta"
+      },
+      {
+        "indicador": "Tamagotchi Paradise (julio 2025)",
+        "valor": "Reservas 4× las del modelo anterior; 1.ª semana 150 % del plan; perilla de zoom del espacio al nivel celular",
+        "fuente": "Bandai, Oricon",
+        "confiabilidad": "Alta"
+      },
+      {
+        "indicador": "My Talking Tom 2",
+        "valor": "≈ 122 M de descargas en 2025 (8.º juego más descargado)",
+        "fuente": "MAF (datos de 2025)",
+        "confiabilidad": "Media"
+      },
+      {
+        "indicador": "Finch: Self-Care Pet",
+        "valor": "≈ 1 M USD al mes y 600 000 descargas al mes (estimado)",
+        "fuente": "Adapty",
+        "confiabilidad": "Media · estimación"
+      },
+      {
+        "indicador": "Neko Atsume",
+        "valor": "10 M de descargas en 14 meses; se volvió viral por capturas compartidas",
+        "fuente": "Wikipedia (cita fuentes), Nippon.com",
+        "confiabilidad": "Media-alta"
+      },
+      {
+        "indicador": "Mercado de México",
+        "valor": "76,2 M de jugadores en 2026; 85,9 % juega en smartphone; 43 590 M MXN de ingresos (+2,9 %)",
+        "fuente": "The CIU (vía ITSitio)",
+        "confiabilidad": "Alta"
+      },
+      {
+        "indicador": "Retención móvil 2026",
+        "valor": "Mediana D1 ≈ 26–27 %; un perfil «bueno» es 35/15/5 (D1/D7/D30) y el cuartil superior 40/20/10",
+        "fuente": "Playio, Game Growth Advisor, MWM",
+        "confiabilidad": "Media"
+      },
+      {
+        "indicador": "Saturación",
+        "valor": "Solo 2 500 de 190 000 juegos móviles de 2025 pasaron 500 000 descargas",
+        "fuente": "PocketGamer.biz",
+        "confiabilidad": "Alta"
+      },
+      {
+        "indicador": "Tendencia",
+        "valor": "Descargas −12 % en el 1.er semestre de 2026, ingresos por compras solo −2 %: el valor por jugador sube",
+        "fuente": "Singular (datos de Sensor Tower)",
+        "confiabilidad": "Media"
+      }
+    ],
+    "competencia": [
+      {
+        "juego": "Tamagotchi Paradise",
+        "estudio_modelo": "Bandai · juguete 6 380 JPY",
+        "traccion": "Reservas 4× el modelo anterior",
+        "que_hace": "Cuidado con zoom hasta el nivel celular; criaturas de caricatura",
+        "leccion": "Valida el tema; nosotros usamos especies y reglas reales"
+      },
+      {
+        "juego": "Tamagotchi Adventure Kingdom",
+        "estudio_modelo": "Bandai · Apple Arcade",
+        "traccion": "4,8★ (11 000 calificaciones)",
+        "que_hace": "Aventura cozy con más de 300 personajes",
+        "leccion": "La marca vive en móvil, pero como aventura, no como cuidado"
+      },
+      {
+        "juego": "My Talking Tom 2",
+        "estudio_modelo": "Outfit7 · gratis con anuncios",
+        "traccion": "≈ 122 M descargas en 2025",
+        "que_hace": "Mascota que habla; minijuegos; mucha publicidad",
+        "leccion": "Escala enorme; modelo de anuncios que evitamos"
+      },
+      {
+        "juego": "Finch",
+        "estudio_modelo": "Finch Care · suscripción",
+        "traccion": "≈ 1 M USD/mes (est.)",
+        "que_hace": "Mascota que crece con tus hábitos",
+        "leccion": "El vínculo emocional con una mascota simple paga"
+      },
+      {
+        "juego": "Neko Atsume 1 y 2",
+        "estudio_modelo": "Hit-Point · gratis",
+        "traccion": "10 M descargas en 14 meses",
+        "que_hace": "Colección de gatos que llegan cuando no miras",
+        "leccion": "Poca presión + capturas compartibles = viralidad"
+      },
+      {
+        "juego": "Cell to Singularity",
+        "estudio_modelo": "Computer Lunch · anuncios + compras",
+        "traccion": "10 M+ descargas; 4,5★ con 394 000 reseñas",
+        "que_hace": "Clicker de evolución desde la célula",
+        "leccion": "La ciencia como tema atrae a millones"
+      },
+      {
+        "juego": "Cell Lab: Evolution Sandbox",
+        "estudio_modelo": "Petter Säterskog · sin anuncios",
+        "traccion": "1 M+ instalaciones",
+        "que_hace": "Diseña organismos de pocas células; muy difícil",
+        "leccion": "Gusta la profundidad sin anuncios; hace falta tutorial"
+      },
+      {
+        "juego": "micro by THIX",
+        "estudio_modelo": "THIX · pago",
+        "traccion": "4,1★ (28 calificaciones)",
+        "que_hace": "Crea microbios que mutan y compiten",
+        "leccion": "Un microbiólogo critica que la ciencia no es clara"
+      },
+      {
+        "juego": "World of Microbes",
+        "estudio_modelo": "Gratis con anuncios",
+        "traccion": "Reseñas negativas recientes",
+        "que_hace": "Editor de microbios y combate",
+        "leccion": "Los anuncios forzados arruinaron la experiencia"
+      },
+      {
+        "juego": "Microbiomes",
+        "estudio_modelo": "Koboldgames · gratis",
+        "traccion": "Pocas reseñas",
+        "que_hace": "Puzle educativo: 36 niveles, 7 microbios",
+        "leccion": "Lo educativo puro no retiene"
+      },
+      {
+        "juego": "Colony B",
+        "estudio_modelo": "McGill · gratis",
+        "traccion": "Pocas reseñas",
+        "que_hace": "Puzle de ciencia ciudadana sobre microbios",
+        "leccion": "Ángulo de ciencia real con poca diversión"
+      },
+      {
+        "juego": "Microscope (itch.io)",
+        "estudio_modelo": "Schkuey · PC",
+        "traccion": "Proyecto pequeño",
+        "que_hace": "Mascota «microbio» de píxeles con genes y rasgos",
+        "leccion": "La idea de mascota microbiana existe solo en proyectos pequeños"
+      }
+    ],
+    "personas": [
+      {
+        "persona": "Mariana, 21",
+        "perfil": "Estudiante de QFB o biología; tuvo Tamagotchi de niña",
+        "busca": "Algo tierno que además le enseñe",
+        "que_le_damos": "Especies reales, Atlas con datos de libro, láminas para compartir"
+      },
+      {
+        "persona": "Diego, 30",
+        "perfil": "Nostálgico de los 90; juega en el transporte",
+        "busca": "Cuidado rápido, sin presión",
+        "que_le_damos": "Visitas de 2–4 min, sin muerte, refrigerador, widget"
+      },
+      {
+        "persona": "Profa. Laura, 38",
+        "perfil": "Maestra de ciencias de secundaria",
+        "busca": "Mostrar el crecimiento microbiano sin laboratorio",
+        "que_le_damos": "Curva de crecimiento real, modo aula (después de la 1.0)"
+      }
+    ],
+    "escenarios_primer_anio": [
+      {
+        "escenario": "Pesimista",
+        "descargas": "50 000",
+        "pagan": "2,5 %",
+        "gasto_por_pagador": "5 USD",
+        "neto": "≈ 4 400 USD"
+      },
+      {
+        "escenario": "Base",
+        "descargas": "250 000",
+        "pagan": "4 %",
+        "gasto_por_pagador": "6 USD",
+        "neto": "≈ 42 000 USD"
+      },
+      {
+        "escenario": "Optimista",
+        "descargas": "1 000 000",
+        "pagan": "5 %",
+        "gasto_por_pagador": "7 USD",
+        "neto": "≈ 245 000 USD"
+      }
+    ],
+    "nota": "Escenarios ilustrativos, no pronósticos. Neto = descargas × % que paga × gasto × 0,7"
+  },
+  "bucles": [
+    {
+      "bucle": "visita",
+      "duracion": "2–4 min",
+      "objetivo": "Revisar medidores y corregir lo que falte",
+      "recompensa": "Crecimiento, Vínculo, Créditos"
+    },
+    {
+      "bucle": "dia",
+      "duracion": "2–3 visitas",
+      "objetivo": "Mantener el medio en zona cómoda; avanzar un proyecto",
+      "recompensa": "Divisiones, láminas, equipo"
+    },
+    {
+      "bucle": "generacion",
+      "duracion": "8–17 días",
+      "objetivo": "Llegar a colonia madura y criopreservarla",
+      "recompensa": "Entrada al banco de cepas, nueva especie"
+    },
+    {
+      "bucle": "meta",
+      "duracion": "3–6 meses",
+      "objetivo": "Completar banco de 16 especies, genes y Atlas",
+      "recompensa": "Rango, títulos, arte en agar"
+    }
+  ],
+  "especies": [
+    {
+      "id": "b_subtilis",
+      "nombre_comun": "Bacilo del heno",
+      "nombre_cientifico": "Bacillus subtilis",
+      "grupo": "Bacteria Gram+",
+      "bsl": 1,
+      "latencia": "Endospora",
+      "temperatura_c": {
+        "min": 11,
+        "opt": 37,
+        "max": 52
+      },
+      "ph": {
+        "min": 5.5,
+        "opt": 7.0,
+        "max": 8.5
+      },
+      "oxigeno": "Facultativo (prefiere O2)",
+      "sal_nacl": "0–7 % (por verificar)",
+      "luz": "No",
+      "medio": "LB",
+      "td_real_min": 30,
+      "td_juego_h": 6.09,
+      "movil": true,
+      "rasgo_unico": "Forma endosporas: la latencia más resistente del juego",
+      "version": "MVP",
+      "desbloqueo": "Inicial (a elegir)",
+      "revision_cientifica": "parcial",
+      "morfologia": {
+        "forma": "bacilo",
+        "largo_um": [
+          2,
+          6
+        ],
+        "diametro_um": "<1",
+        "gram": "+",
+        "flagelos": "peritricos (toda la superficie)",
+        "pili": false,
+        "plasmido_nativo": false,
+        "endospora": "central a subterminal, no deforma la célula",
+        "colonia": "blanquecina y opaca; forma y borde variables según cepa y medio"
+      },
+      "notas_revision": [
+        "Oxígeno corregido: anaerobio facultativo (antes 'aerobio')",
+        "Sal 0–7 %: por verificar"
+      ]
+    },
+    {
+      "id": "s_cerevisiae",
+      "nombre_comun": "Levadura de pan",
+      "nombre_cientifico": "Saccharomyces cerevisiae",
+      "grupo": "Hongo (levadura)",
+      "bsl": 1,
+      "latencia": "Ascosporas",
+      "temperatura_c": {
+        "min": 5,
+        "opt": 30,
+        "max": 40
+      },
+      "ph": {
+        "min": 3.0,
+        "opt": 5.0,
+        "max": 7.5
+      },
+      "oxigeno": "Facultativo",
+      "sal_nacl": "0–8 %",
+      "luz": "No",
+      "medio": "YPD",
+      "td_real_min": 90,
+      "td_juego_h": 7.59,
+      "movil": false,
+      "rasgo_unico": "Se reproduce por gemación; fermenta y hace burbujas de CO₂",
+      "version": "MVP",
+      "desbloqueo": "Inicial (a elegir)",
+      "revision_cientifica": "pendiente"
+    },
+    {
+      "id": "c_reinhardtii",
+      "nombre_comun": "Alga de dos flagelos",
+      "nombre_cientifico": "Chlamydomonas reinhardtii",
+      "grupo": "Alga verde",
+      "bsl": 1,
+      "latencia": "Cigospora",
+      "temperatura_c": {
+        "min": 15,
+        "opt": 25,
+        "max": 35
+      },
+      "ph": {
+        "min": 5.5,
+        "opt": 7.0,
+        "max": 8.5
+      },
+      "oxigeno": "Aerobio",
+      "sal_nacl": "0–0,5 %",
+      "luz": "Sí (12:12)",
+      "medio": "TAP",
+      "td_real_min": 480,
+      "td_juego_h": 10.61,
+      "movil": true,
+      "rasgo_unico": "Fototaxis: nada hacia la luz de tu dedo",
+      "version": "MVP",
+      "desbloqueo": "Inicial (a elegir)",
+      "revision_cientifica": "pendiente"
+    },
+    {
+      "id": "a_fischeri",
+      "nombre_comun": "Vibrio luminoso",
+      "nombre_cientifico": "Aliivibrio fischeri",
+      "grupo": "Bacteria Gram− marina",
+      "bsl": 1,
+      "latencia": "Fase estacionaria",
+      "temperatura_c": {
+        "min": 4,
+        "opt": 24,
+        "max": 32
+      },
+      "ph": {
+        "min": 6.0,
+        "opt": 7.5,
+        "max": 9.0
+      },
+      "oxigeno": "Facultativo",
+      "sal_nacl": "2–3 % (requiere)",
+      "luz": "No",
+      "medio": "Medio marino",
+      "td_real_min": 45,
+      "td_juego_h": 6.61,
+      "movil": true,
+      "rasgo_unico": "Brilla solo cuando la colonia es densa (detección de quórum)",
+      "version": "MVP",
+      "desbloqueo": "Proyecto «Luz en la oscuridad»",
+      "revision_cientifica": "pendiente"
+    },
+    {
+      "id": "e_coli",
+      "nombre_comun": "E. coli de laboratorio",
+      "nombre_cientifico": "Escherichia coli K-12",
+      "grupo": "Bacteria Gram−",
+      "bsl": 1,
+      "latencia": "Fase estacionaria",
+      "temperatura_c": {
+        "min": 8,
+        "opt": 37,
+        "max": 46
+      },
+      "ph": {
+        "min": 4.5,
+        "opt": 7.0,
+        "max": 9.0
+      },
+      "oxigeno": "Facultativo",
+      "sal_nacl": "0–6 %",
+      "luz": "No",
+      "medio": "LB",
+      "td_real_min": 20,
+      "td_juego_h": 5.62,
+      "movil": true,
+      "rasgo_unico": "La más rápida; acepta 3 plásmidos en vez de 2",
+      "version": "1.0",
+      "desbloqueo": "Banco de cepas con 2 entradas",
+      "revision_cientifica": "pendiente"
+    },
+    {
+      "id": "l_plantarum",
+      "nombre_comun": "Lactobacilo del pepinillo",
+      "nombre_cientifico": "Lactiplantibacillus plantarum",
+      "grupo": "Bacteria Gram+",
+      "bsl": 1,
+      "latencia": "Fase estacionaria",
+      "temperatura_c": {
+        "min": 10,
+        "opt": 32,
+        "max": 45
+      },
+      "ph": {
+        "min": 3.4,
+        "opt": 6.0,
+        "max": 8.0
+      },
+      "oxigeno": "Aerotolerante",
+      "sal_nacl": "0–8 %",
+      "luz": "No",
+      "medio": "MRS",
+      "td_real_min": 70,
+      "td_juego_h": 7.22,
+      "movil": false,
+      "rasgo_unico": "Acidifica su propio medio con ácido láctico",
+      "version": "1.0",
+      "desbloqueo": "Proyecto «Pan casero»",
+      "revision_cientifica": "pendiente"
+    },
+    {
+      "id": "h_salinarum",
+      "nombre_comun": "Arquea de las salinas",
+      "nombre_cientifico": "Halobacterium salinarum",
+      "grupo": "Arquea",
+      "bsl": 1,
+      "latencia": "Fase estacionaria",
+      "temperatura_c": {
+        "min": 25,
+        "opt": 42,
+        "max": 50
+      },
+      "ph": {
+        "min": 5.5,
+        "opt": 7.2,
+        "max": 8.0
+      },
+      "oxigeno": "Aerobio",
+      "sal_nacl": "20–25 % (requiere)",
+      "luz": "Ayuda",
+      "medio": "Medio halófilo",
+      "td_real_min": 360,
+      "td_juego_h": 10.02,
+      "movil": true,
+      "rasgo_unico": "Membrana púrpura que convierte luz en energía",
+      "version": "1.0",
+      "desbloqueo": "Vínculo nivel 10",
+      "revision_cientifica": "pendiente"
+    },
+    {
+      "id": "spirulina",
+      "nombre_comun": "Espirulina",
+      "nombre_cientifico": "Limnospira platensis",
+      "grupo": "Cianobacteria",
+      "bsl": 1,
+      "latencia": "Fase estacionaria",
+      "temperatura_c": {
+        "min": 20,
+        "opt": 35,
+        "max": 40
+      },
+      "ph": {
+        "min": 8.5,
+        "opt": 9.8,
+        "max": 11.0
+      },
+      "oxigeno": "Aerobio",
+      "sal_nacl": "1–3 %",
+      "luz": "Sí (16:8)",
+      "medio": "Zarrouk",
+      "td_real_min": 1440,
+      "td_juego_h": 12,
+      "movil": true,
+      "rasgo_unico": "Filamento en espiral que vive en agua muy alcalina",
+      "version": "1.0",
+      "desbloqueo": "Proyecto «Superalimento»",
+      "revision_cientifica": "pendiente"
+    },
+    {
+      "id": "euglena",
+      "nombre_comun": "Euglena",
+      "nombre_cientifico": "Euglena gracilis",
+      "grupo": "Protista",
+      "bsl": 1,
+      "latencia": "Quiste",
+      "temperatura_c": {
+        "min": 15,
+        "opt": 26,
+        "max": 33
+      },
+      "ph": {
+        "min": 3.0,
+        "opt": 5.0,
+        "max": 8.0
+      },
+      "oxigeno": "Aerobio",
+      "sal_nacl": "0–0,5 %",
+      "luz": "Opcional",
+      "medio": "Medio Euglena",
+      "td_real_min": 900,
+      "td_juego_h": 12,
+      "movil": true,
+      "rasgo_unico": "Mixótrofa: come o hace fotosíntesis; cambia de forma",
+      "version": "1.0",
+      "desbloqueo": "Microscopio nivel 2",
+      "revision_cientifica": "pendiente"
+    },
+    {
+      "id": "paramecium",
+      "nombre_comun": "Paramecio",
+      "nombre_cientifico": "Paramecium caudatum",
+      "grupo": "Protista ciliado",
+      "bsl": 1,
+      "latencia": "Fase de ayuno",
+      "temperatura_c": {
+        "min": 10,
+        "opt": 25,
+        "max": 32
+      },
+      "ph": {
+        "min": 6.0,
+        "opt": 7.0,
+        "max": 8.0
+      },
+      "oxigeno": "Aerobio",
+      "sal_nacl": "0–0,3 %",
+      "luz": "No",
+      "medio": "Infusión + presas",
+      "td_real_min": 1200,
+      "td_juego_h": 12,
+      "movil": true,
+      "rasgo_unico": "Depredador: se alimenta de bacterias de tu banco de cepas",
+      "version": "1.0",
+      "desbloqueo": "Banco de cepas con 4 entradas",
+      "revision_cientifica": "pendiente"
+    },
+    {
+      "id": "streptomyces",
+      "nombre_comun": "Estreptomiceto",
+      "nombre_cientifico": "Streptomyces coelicolor",
+      "grupo": "Actinobacteria",
+      "bsl": 1,
+      "latencia": "Esporas aéreas",
+      "temperatura_c": {
+        "min": 10,
+        "opt": 30,
+        "max": 37
+      },
+      "ph": {
+        "min": 6.0,
+        "opt": 7.0,
+        "max": 8.5
+      },
+      "oxigeno": "Aerobio estricto",
+      "sal_nacl": "0–5 %",
+      "luz": "No",
+      "medio": "Soya-manitol",
+      "td_real_min": 300,
+      "td_juego_h": 9.66,
+      "movil": false,
+      "rasgo_unico": "Huele a tierra mojada; su pigmento azul es un antibiótico que frena contaminantes",
+      "version": "Después",
+      "desbloqueo": "Actualización 1",
+      "revision_cientifica": "pendiente"
+    },
+    {
+      "id": "janthinobacterium",
+      "nombre_comun": "Bacteria violeta del frío",
+      "nombre_cientifico": "Janthinobacterium lividum",
+      "grupo": "Bacteria Gram−",
+      "bsl": 1,
+      "latencia": "Fase estacionaria",
+      "temperatura_c": {
+        "min": 2,
+        "opt": 25,
+        "max": 32
+      },
+      "ph": {
+        "min": 5.5,
+        "opt": 7.0,
+        "max": 8.5
+      },
+      "oxigeno": "Aerobio",
+      "sal_nacl": "0–2 %",
+      "luz": "No",
+      "medio": "R2A",
+      "td_real_min": 90,
+      "td_juego_h": 7.59,
+      "movil": true,
+      "rasgo_unico": "Pigmento violeta; sigue creciendo en el refrigerador",
+      "version": "Después",
+      "desbloqueo": "Actualización 1",
+      "revision_cientifica": "pendiente"
+    },
+    {
+      "id": "t_aquaticus",
+      "nombre_comun": "Bacteria de aguas termales",
+      "nombre_cientifico": "Thermus aquaticus",
+      "grupo": "Bacteria Gram−",
+      "bsl": 1,
+      "latencia": "Fase estacionaria",
+      "temperatura_c": {
+        "min": 40,
+        "opt": 70,
+        "max": 79
+      },
+      "ph": {
+        "min": 6.0,
+        "opt": 7.5,
+        "max": 9.5
+      },
+      "oxigeno": "Aerobio",
+      "sal_nacl": "0–1 %",
+      "luz": "No",
+      "medio": "Medio Thermus",
+      "td_real_min": 50,
+      "td_juego_h": 6.75,
+      "movil": false,
+      "rasgo_unico": "Vive a 70 °C; su enzima Taq hizo posible la PCR",
+      "version": "Después",
+      "desbloqueo": "Actualización 2",
+      "revision_cientifica": "pendiente"
+    },
+    {
+      "id": "deinococcus",
+      "nombre_comun": "Bacteria indestructible",
+      "nombre_cientifico": "Deinococcus radiodurans",
+      "grupo": "Bacteria Gram+",
+      "bsl": 1,
+      "latencia": "Fase estacionaria",
+      "temperatura_c": {
+        "min": 10,
+        "opt": 30,
+        "max": 39
+      },
+      "ph": {
+        "min": 6.0,
+        "opt": 7.0,
+        "max": 8.0
+      },
+      "oxigeno": "Aerobio",
+      "sal_nacl": "0–3 %",
+      "luz": "No",
+      "medio": "TGY",
+      "td_real_min": 100,
+      "td_juego_h": 7.75,
+      "movil": false,
+      "rasgo_unico": "Resiste radiación extrema y repara su ADN; forma tétradas",
+      "version": "Después",
+      "desbloqueo": "Actualización 2",
+      "revision_cientifica": "pendiente"
+    },
+    {
+      "id": "volvox",
+      "nombre_comun": "Volvox",
+      "nombre_cientifico": "Volvox carteri",
+      "grupo": "Alga colonial",
+      "bsl": 1,
+      "latencia": "Cigospora",
+      "temperatura_c": {
+        "min": 20,
+        "opt": 28,
+        "max": 35
+      },
+      "ph": {
+        "min": 6.5,
+        "opt": 7.5,
+        "max": 8.5
+      },
+      "oxigeno": "Aerobio",
+      "sal_nacl": "0–0,3 %",
+      "luz": "Sí (16:8)",
+      "medio": "Medio Volvox",
+      "td_real_min": 2880,
+      "td_juego_h": 12,
+      "movil": true,
+      "rasgo_unico": "Esfera de miles de células con colonias hijas dentro",
+      "version": "Después",
+      "desbloqueo": "Actualización 3",
+      "revision_cientifica": "pendiente"
+    },
+    {
+      "id": "physarum",
+      "nombre_comun": "Moho mucilaginoso",
+      "nombre_cientifico": "Physarum polycephalum",
+      "grupo": "Amebozoo (plasmodio)",
+      "bsl": 1,
+      "latencia": "Esclerocio",
+      "temperatura_c": {
+        "min": 10,
+        "opt": 24,
+        "max": 30
+      },
+      "ph": {
+        "min": 4.0,
+        "opt": 5.5,
+        "max": 7.5
+      },
+      "oxigeno": "Aerobio",
+      "sal_nacl": "0–0,5 %",
+      "luz": "Prefiere oscuridad",
+      "medio": "Avena en agar",
+      "td_real_min": 600,
+      "td_juego_h": 11.09,
+      "movil": true,
+      "rasgo_unico": "Una sola célula gigante que resuelve laberintos para llegar a la avena",
+      "version": "Después",
+      "desbloqueo": "Actualización 3",
+      "revision_cientifica": "pendiente"
+    }
+  ],
+  "especies_iniciales": [
+    "b_subtilis",
+    "s_cerevisiae",
+    "c_reinhardtii"
+  ],
+  "parametros_medio": [
+    {
+      "parametro": "Temperatura",
+      "unidad": "°C",
+      "regla": "Modelo cardinal con T mín/óptima/máx de la especie",
+      "como_lo_ajusta": "Perilla de la incubadora; eventos de calor y apagón"
+    },
+    {
+      "parametro": "pH",
+      "unidad": "unidades de pH",
+      "regla": "Modelo cardinal con pH mín/óptimo/máx; algunas especies lo cambian al crecer",
+      "como_lo_ajusta": "Gotas de amortiguador ácido o básico"
+    },
+    {
+      "parametro": "Nutrientes",
+      "unidad": "% del medio",
+      "regla": "Monod: f(S) = S ÷ (Ks + S); se consumen al crecer",
+      "como_lo_ajusta": "Agregar el medio correcto (LB, YPD, TAP…)"
+    },
+    {
+      "parametro": "Oxígeno",
+      "unidad": "% de saturación",
+      "regla": "Aerobios lo necesitan; anaerobios facultativos crecen menos sin él; los aerotolerantes no lo usan",
+      "como_lo_ajusta": "Agitador o agitar el teléfono"
+    },
+    {
+      "parametro": "Sal",
+      "unidad": "% NaCl",
+      "regla": "Rango tolerado; algunas especies la requieren (marinas, halófilas)",
+      "como_lo_ajusta": "Agregar o diluir sal"
+    },
+    {
+      "parametro": "Luz",
+      "unidad": "horas de luz",
+      "regla": "Solo fotosintéticos: sin luz crecen poco o nada",
+      "como_lo_ajusta": "Lámpara con temporizador"
+    },
+    {
+      "parametro": "Limpieza",
+      "unidad": "% de desechos",
+      "regla": "Los desechos frenan el crecimiento: f(W) = 1 − (W ÷ 100)²",
+      "como_lo_ajusta": "Resembrar en medio nuevo"
+    }
+  ],
+  "medidores_ui": [
+    {
+      "id": "nutrientes",
+      "fuente": "S (0–100)"
+    },
+    {
+      "id": "ambiente",
+      "fuente": "f(T)·f(pH)·f(sal)·f(O2)·f(luz) × 100"
+    },
+    {
+      "id": "limpieza",
+      "fuente": "100 − W"
+    },
+    {
+      "id": "vinculo",
+      "fuente": "nivel de vínculo de la generación"
+    }
+  ],
+  "etapas": [
+    {
+      "etapa": 1,
+      "nombre": "Inóculo",
+      "duplicaciones": [
+        0,
+        3
+      ],
+      "desbloquea": "Nombre y primera lámina"
+    },
+    {
+      "etapa": 2,
+      "nombre": "Microcolonia",
+      "duplicaciones": [
+        3,
+        8
+      ],
+      "desbloquea": "Primer proyecto de la especie"
+    },
+    {
+      "etapa": 3,
+      "nombre": "Colonia joven",
+      "duplicaciones": [
+        8,
+        13
+      ],
+      "desbloquea": "Ranura de gen (si acepta plásmidos)"
+    },
+    {
+      "etapa": 4,
+      "nombre": "Colonia",
+      "duplicaciones": [
+        13,
+        18
+      ],
+      "desbloquea": "Rasgo especial (brillo, pigmento, aroma)"
+    },
+    {
+      "etapa": 5,
+      "nombre": "Colonia madura",
+      "duplicaciones": [
+        18,
+        22
+      ],
+      "desbloquea": "Criopreservar y elegir nueva cepa"
+    }
+  ],
+  "latencia": {
+    "regla": "Nutrientes < 1 o (ambiente × limpieza) < 0,15 durante 6 h seguidas → latencia. No pierde etapas. Al restablecer el medio germina en 30 min de juego.",
+    "nunca_muere": true,
+    "refrigerador": {
+      "pausa_dias": 7,
+      "pausa_dias_laboratorio_completo": 14,
+      "excepcion": "janthinobacterium sigue creciendo despacio a 4 °C"
+    }
+  },
+  "banco_de_cepas": "Criopreservar a −80 °C una colonia madura la guarda para siempre con nombre, rasgos y genes; +2 % de Créditos por entrada; sirve para desbloqueos, alimentar protistas, variantes y arte en agar.",
+  "acciones": [
+    {
+      "accion": "Alimentar",
+      "gesto": "Arrastrar un gotero de medio a la placa",
+      "efecto": "Nutrientes +40 (máx. 100)",
+      "error_comun": "Medio equivocado: +10 y −5 de Ambiente"
+    },
+    {
+      "accion": "Ajustar temperatura",
+      "gesto": "Girar la perilla de la incubadora",
+      "efecto": "Fija la temperatura objetivo",
+      "error_comun": "Cambios bruscos de > 10 °C: −10 de Vínculo"
+    },
+    {
+      "accion": "Amortiguar pH",
+      "gesto": "Gotas ácidas o básicas",
+      "efecto": "±0,3 de pH por gota",
+      "error_comun": "—"
+    },
+    {
+      "accion": "Oxigenar",
+      "gesto": "Botón del agitador o agitar el teléfono 3 s",
+      "efecto": "Oxígeno al 100 % por 8 h",
+      "error_comun": "Solo para aerobios y facultativos"
+    },
+    {
+      "accion": "Resembrar",
+      "gesto": "Minijuego de 20 s con el asa: tomar de la zona limpia y estriar",
+      "efecto": "Limpieza al 100 %; medio nuevo",
+      "error_comun": "Tocar el borde caliente: contaminación"
+    },
+    {
+      "accion": "Luz",
+      "gesto": "Encender o programar la lámpara",
+      "efecto": "Ciclo de luz para fotosintéticos",
+      "error_comun": "Luz constante: −5 de Ambiente en algas"
+    },
+    {
+      "accion": "Acariciar (quimio/fototaxis)",
+      "gesto": "Tocar con una gota de glucosa o la luz",
+      "efecto": "Vínculo +1 (máx. 5 al día)",
+      "error_comun": "Solo especies móviles; las inmóviles responden con crecimiento o burbujas"
+    },
+    {
+      "accion": "Refrigerar",
+      "gesto": "Mover la placa al refrigerador (4 °C)",
+      "efecto": "Pausa total hasta 7 días (14 con Laboratorio completo)",
+      "error_comun": "La violeta del frío sigue creciendo despacio"
+    }
+  ],
+  "regla_movilidad": "Quimiotaxis/fototaxis solo en especies con 'movil': true. Las inmóviles (p. ej. levadura) responden con crecimiento, brotes o burbujas. Nunca animar movimiento que la especie no tiene.",
+  "medios": [
+    {
+      "medio": "LB",
+      "para": "Bacterias en general",
+      "version": "Inicial"
+    },
+    {
+      "medio": "YPD",
+      "para": "Levaduras",
+      "version": "Inicial"
+    },
+    {
+      "medio": "TAP",
+      "para": "Algas verdes",
+      "version": "Inicial"
+    },
+    {
+      "medio": "Medio marino",
+      "para": "A. fischeri",
+      "version": "MVP"
+    },
+    {
+      "medio": "MRS",
+      "para": "Lactobacilos",
+      "version": "1.0"
+    },
+    {
+      "medio": "Medio halófilo",
+      "para": "Arquea de las salinas",
+      "version": "1.0"
+    },
+    {
+      "medio": "Zarrouk",
+      "para": "Espirulina",
+      "version": "1.0"
+    },
+    {
+      "medio": "Medio Euglena",
+      "para": "Euglena",
+      "version": "1.0"
+    },
+    {
+      "medio": "Infusión + presas",
+      "para": "Paramecio (comida: tu banco de cepas)",
+      "version": "1.0"
+    },
+    {
+      "medio": "Soya-manitol",
+      "para": "Estreptomiceto",
+      "version": "Después"
+    },
+    {
+      "medio": "R2A",
+      "para": "Bacteria violeta",
+      "version": "Después"
+    },
+    {
+      "medio": "Medio Thermus",
+      "para": "Termófilas",
+      "version": "Después"
+    },
+    {
+      "medio": "TGY",
+      "para": "Deinococcus",
+      "version": "Después"
+    },
+    {
+      "medio": "Avena en agar",
+      "para": "Physarum",
+      "version": "Después"
+    }
+  ],
+  "equipo": [
+    {
+      "equipo": "Incubadora",
+      "niveles": "5",
+      "efecto": "Mantiene la temperatura; niveles 2–5 resisten apagones y olas de calor"
+    },
+    {
+      "equipo": "Agitador orbital",
+      "niveles": "3",
+      "efecto": "Oxigena solo cada 8 h"
+    },
+    {
+      "equipo": "Lámpara con temporizador",
+      "niveles": "3",
+      "efecto": "Ciclo de luz automático"
+    },
+    {
+      "equipo": "Dosificador de pH",
+      "niveles": "3",
+      "efecto": "Corrige el pH una vez al día"
+    },
+    {
+      "equipo": "Bomba de medio",
+      "niveles": "3",
+      "efecto": "Alimenta una vez al día (no reemplaza las visitas)"
+    },
+    {
+      "equipo": "Campana de flujo laminar",
+      "niveles": "3",
+      "efecto": "−30/−60/−90 % de contaminación"
+    },
+    {
+      "equipo": "Refrigerador",
+      "niveles": "2",
+      "efecto": "Pausa 3 → 7 días (14 con Laboratorio completo)"
+    },
+    {
+      "equipo": "Microscopio",
+      "niveles": "4",
+      "efecto": "40× → 100× → contraste de fases → fluorescencia (ve los genes)"
+    },
+    {
+      "equipo": "Cámara",
+      "niveles": "2",
+      "efecto": "Láminas con marco editorial (marcadas como ilustración); video corto"
+    }
+  ],
+  "costo_equipo": "120 × 1.6^(n−1) Créditos",
+  "genes_plasmidos": [
+    {
+      "gen": "GFP",
+      "que_hace_en_la_realidad": "Verde fluorescente bajo luz azul",
+      "efecto_en_el_juego": "Cosmético (microscopio de fluorescencia)"
+    },
+    {
+      "gen": "YFP",
+      "que_hace_en_la_realidad": "Amarillo fluorescente",
+      "efecto_en_el_juego": "Cosmético"
+    },
+    {
+      "gen": "mCherry",
+      "que_hace_en_la_realidad": "Rojo fluorescente",
+      "efecto_en_el_juego": "Cosmético"
+    },
+    {
+      "gen": "BFP",
+      "que_hace_en_la_realidad": "Azul fluorescente",
+      "efecto_en_el_juego": "Cosmético"
+    },
+    {
+      "gen": "Operón lux",
+      "que_hace_en_la_realidad": "La colonia brilla en la oscuridad",
+      "efecto_en_el_juego": "Cosmético + proyecto"
+    },
+    {
+      "gen": "lacZ",
+      "que_hace_en_la_realidad": "Colonias azules en agar con X-gal",
+      "efecto_en_el_juego": "Cosmético + arte en agar"
+    },
+    {
+      "gen": "crtEBI",
+      "que_hace_en_la_realidad": "Pigmento naranja (carotenoides)",
+      "efecto_en_el_juego": "Cosmético + arte en agar"
+    },
+    {
+      "gen": "vioABCDE",
+      "que_hace_en_la_realidad": "Pigmento violeta (violaceína)",
+      "efecto_en_el_juego": "Cosmético + arte en agar"
+    },
+    {
+      "gen": "bla (marcador de selección)",
+      "que_hace_en_la_realidad": "Con ampicilina en el medio, solo crece tu cepa",
+      "efecto_en_el_juego": "−50 % de contaminación por 48 h"
+    }
+  ],
+  "plasmidos_regla": "Bacterias y levadura: 2 ranuras (E. coli: 3). Algas y protistas no usan plásmidos. Inserción con minijuego de choque térmico (0 °C → 42 °C 45 s → 0 °C).",
+  "mutaciones": [
+    {
+      "mutacion": "Termotolerante",
+      "como_se_logra": "3 días seguidos a menos de 3 °C de la T máx",
+      "efecto": "+3 °C a la T máx"
+    },
+    {
+      "mutacion": "Psicrotolerante",
+      "como_se_logra": "3 días cerca de la T mín",
+      "efecto": "−3 °C a la T mín"
+    },
+    {
+      "mutacion": "Acidotolerante",
+      "como_se_logra": "3 días cerca del pH mín",
+      "efecto": "−0,5 al pH mín"
+    },
+    {
+      "mutacion": "Halotolerante",
+      "como_se_logra": "3 días con sal alta",
+      "efecto": "+2 % de sal tolerada"
+    },
+    {
+      "mutacion": "Crecimiento rápido",
+      "como_se_logra": "10 resiembras en una generación",
+      "efecto": "−10 % de tiempo de duplicación"
+    },
+    {
+      "mutacion": "Eficiente",
+      "como_se_logra": "Generación completa sin desperdiciar medio",
+      "efecto": "−15 % de consumo"
+    },
+    {
+      "mutacion": "Biopelícula",
+      "como_se_logra": "Desechos > 70 % durante 2 días sin latencia",
+      "efecto": "Desechos frenan 30 % menos"
+    },
+    {
+      "mutacion": "Nadadora",
+      "como_se_logra": "Vínculo 100 en una generación",
+      "efecto": "Quimiotaxis más rápida; +Vínculo"
+    }
+  ],
+  "mutacion_probabilidad_diaria": 0.3,
+  "eventos": [
+    {
+      "evento": "Contaminación por moho",
+      "que_pasa": "Mancha verde-azul en el borde",
+      "como_se_resuelve": "Retirar con el asa en 2 h o resembrar; ficha sobre el descubrimiento de la penicilina"
+    },
+    {
+      "evento": "Colonias intrusas",
+      "que_pasa": "Colonias blancas que no son tuyas",
+      "como_se_resuelve": "Resembrar desde la zona limpia"
+    },
+    {
+      "evento": "Bacteriófago",
+      "que_pasa": "Calvas (placas) en la colonia",
+      "como_se_resuelve": "Resembrar; ficha sobre la terapia con fagos"
+    },
+    {
+      "evento": "Apagón",
+      "que_pasa": "La incubadora se enfría 3 h",
+      "como_se_resuelve": "Incubadora nivel 3+ lo evita; si no, ajustar"
+    },
+    {
+      "evento": "Ola de calor",
+      "que_pasa": "El laboratorio sube a 32 °C un día",
+      "como_se_resuelve": "Bajar la perilla o refrigerar"
+    },
+    {
+      "evento": "Desecación",
+      "que_pasa": "El agar se seca",
+      "como_se_resuelve": "Agregar medio o agua estéril"
+    },
+    {
+      "evento": "Esporulación masiva",
+      "que_pasa": "B. subtilis forma esporas aunque esté bien",
+      "como_se_resuelve": "Explica la respuesta al estrés; germina sola"
+    },
+    {
+      "evento": "Quórum",
+      "que_pasa": "A. fischeri brilla por primera vez",
+      "como_se_resuelve": "Fotografiar a oscuras: lámina especial"
+    },
+    {
+      "evento": "Visita de la Dra. Ochoa",
+      "que_pasa": "Una investigadora pide una muestra",
+      "como_se_resuelve": "Proyecto especial con premio grande"
+    },
+    {
+      "evento": "Feria de ciencias",
+      "que_pasa": "Evento mensual",
+      "como_se_resuelve": "Exponer la mejor lámina; premio cosmético"
+    }
+  ],
+  "proyectos_ejemplo": [
+    {
+      "proyecto": "Pan casero",
+      "reto": "S. cerevisiae en etapa 3 con pH 5",
+      "recompensa": "Medio MRS + lactobacilo"
+    },
+    {
+      "proyecto": "Luz en la oscuridad",
+      "reto": "B. subtilis en etapa 4",
+      "recompensa": "A. fischeri"
+    },
+    {
+      "proyecto": "Fototaxis",
+      "reto": "Que el alga siga la luz 10 s",
+      "recompensa": "Lámpara nivel 2"
+    },
+    {
+      "proyecto": "Pepinillos",
+      "reto": "Lactobacilo baja el pH a 4",
+      "recompensa": "Gen crtEBI"
+    },
+    {
+      "proyecto": "Salina rosa",
+      "reto": "Arquea con 22 % de sal",
+      "recompensa": "Microscopio de contraste de fases"
+    },
+    {
+      "proyecto": "Superalimento",
+      "reto": "Espirulina a pH 10",
+      "recompensa": "Medio Zarrouk extra"
+    },
+    {
+      "proyecto": "Cazador microscópico",
+      "reto": "Paramecio se come 3 cepas de tu banco",
+      "recompensa": "Lámina «Vacuolas»"
+    },
+    {
+      "proyecto": "PCR en clase",
+      "reto": "Termófila a 70 °C",
+      "recompensa": "Gen bla"
+    },
+    {
+      "proyecto": "Pintar con microbios",
+      "reto": "Pintar una placa con 3 pigmentos",
+      "recompensa": "Arte en agar"
+    },
+    {
+      "proyecto": "Sobreviviente",
+      "reto": "Deinococcus resiste un evento de radiación",
+      "recompensa": "Título «Indestructible»"
+    },
+    {
+      "proyecto": "Laberinto",
+      "reto": "Physarum llega a la avena",
+      "recompensa": "Lámina «Inteligencia sin cerebro»"
+    },
+    {
+      "proyecto": "Colección completa",
+      "reto": "16 cepas en el banco",
+      "recompensa": "Bata dorada (cosmético)"
+    }
+  ],
+  "proyectos_total": 40,
+  "proyectos_activos": 2,
+  "formulas": {
+    "f_cardinal": "f(x) = (x−xmax)(x−xmin)² / ((xopt−xmin)[(xopt−xmin)(x−xopt) − (xopt−xmax)(xopt+xmin−2x)]); 0 fuera de (xmin, xmax). Se usa para T y pH.",
+    "f_nutrientes": "S / (10 + S)",
+    "f_desechos": "1 − (W/100)²",
+    "ritmo": "r = f(T)·f(pH)·f(sal)·f(O2)·f(luz)·f(S)·f(W)·max(0.05, 1 − (d/25)^4)",
+    "duplicaciones_por_hora": "r / td_juego",
+    "td_juego_h": "clamp(7 × (td_real_min/60)^0.2, 5, 12)",
+    "consumo_nutrientes_por_h": "10 × r × (7/td_juego)",
+    "desechos_por_h": "1.2 × r",
+    "duplicaciones_totales": 22,
+    "paso_simulacion_min": 10,
+    "max_simulacion_offline_dias": 14,
+    "vinculo_xp_nivel_n": "5 + 6 × n^1.35",
+    "vinculo_nivel_max_por_generacion": 20,
+    "creditos_diarios_aprox": 60
+  },
+  "simulacion_referencia": {
+    "descripcion": "Resultados de la simulación en Python (b_subtilis). Las pruebas unitarias de SimCore deben reproducirlos con tolerancia ±0,3 días.",
+    "b_subtilis": [
+      {
+        "patron": "3 visitas al día",
+        "dias_por_etapa": {
+          "1": 0.9,
+          "2": 2.7,
+          "3": 4.4,
+          "4": 6.7,
+          "5": 8.8
+        },
+        "latencias": 0
+      },
+      {
+        "patron": "2 visitas al día",
+        "dias_por_etapa": {
+          "1": 1.0,
+          "2": 3.0,
+          "3": 4.9,
+          "4": 7.2,
+          "5": 9.4
+        },
+        "latencias": 0
+      },
+      {
+        "patron": "1 visita al día",
+        "dias_por_etapa": {
+          "1": 1.9,
+          "2": 5.2,
+          "3": 8.9,
+          "4": 12.1,
+          "5": 15.3
+        },
+        "latencias": 10
+      },
+      {
+        "patron": "Fin de semana fuera (48 h)",
+        "dias_por_etapa": {
+          "1": 0.9,
+          "2": 2.7,
+          "3": 6.4,
+          "4": 8.6,
+          "5": 10.8
+        },
+        "latencias": 1
+      },
+      {
+        "patron": "5 días en el refrigerador",
+        "dias_por_etapa": {
+          "1": 0.9,
+          "2": 2.7,
+          "3": 9.4,
+          "4": 11.7,
+          "5": 13.8
+        },
+        "latencias": 0
+      }
+    ],
+    "por_especie": [
+      {
+        "especie": "Escherichia coli K-12",
+        "duplicacion_juego": "5.6 h",
+        "madura_3_visitas": "8.3 días",
+        "madura_1_visita": "15.2 días",
+        "latencias_1_visita": "11"
+      },
+      {
+        "especie": "Bacillus subtilis",
+        "duplicacion_juego": "6.1 h",
+        "madura_3_visitas": "8.8 días",
+        "madura_1_visita": "15.3 días",
+        "latencias_1_visita": "10"
+      },
+      {
+        "especie": "Saccharomyces cerevisiae",
+        "duplicacion_juego": "7.6 h",
+        "madura_3_visitas": "10.9 días",
+        "madura_1_visita": "15.8 días",
+        "latencias_1_visita": "5"
+      },
+      {
+        "especie": "Aliivibrio fischeri",
+        "duplicacion_juego": "6.6 h",
+        "madura_3_visitas": "9.6 días",
+        "madura_1_visita": "15.4 días",
+        "latencias_1_visita": "8"
+      },
+      {
+        "especie": "Chlamydomonas reinhardtii",
+        "duplicacion_juego": "10.6 h",
+        "madura_3_visitas": "15.0 días",
+        "madura_1_visita": "17.9 días",
+        "latencias_1_visita": "0"
+      },
+      {
+        "especie": "Volvox carteri",
+        "duplicacion_juego": "12.0 h",
+        "madura_3_visitas": "17.4 días",
+        "madura_1_visita": "19.3 días",
+        "latencias_1_visita": "0"
+      }
+    ]
+  },
+  "modos": [
+    {
+      "id": "cuidado",
+      "version": "MVP",
+      "descripcion": "1 placa (hasta 3 con rango o Laboratorio completo)"
+    },
+    {
+      "id": "refrigerador",
+      "version": "MVP",
+      "descripcion": "Pausa 7 días (14 con Laboratorio completo)"
+    },
+    {
+      "id": "arte_en_agar",
+      "version": "1.0",
+      "descripcion": "Pintar una placa con cepas pigmentadas del banco; crece en 6 h; se comparte como imagen"
+    },
+    {
+      "id": "bitacora_atlas",
+      "version": "MVP (20 láminas) · 1.0 (≈70)",
+      "descripcion": "Láminas con datos reales"
+    },
+    {
+      "id": "intercambio_cepas",
+      "version": "Después",
+      "descripcion": "Código o QR, sin servidores"
+    },
+    {
+      "id": "modo_aula",
+      "version": "Después",
+      "descripcion": "Código de clase; comparar curvas"
+    }
+  ],
+  "tutorial": [
+    {
+      "t": "0:00",
+      "que_pasa": "Animación de 10 s: se abre una caja de Petri con agar."
+    },
+    {
+      "t": "0:10",
+      "que_pasa": "Elegir mascota: Bacilo del heno (fácil), Levadura de pan (media), Alga de dos flagelos (tranquila)."
+    },
+    {
+      "t": "0:40",
+      "que_pasa": "Nombrarla. Primer zoom a 100× con partes etiquetadas."
+    },
+    {
+      "t": "1:10",
+      "que_pasa": "Primer cuidado guiado con el gotero. Respuesta según especie: el bacilo nada a la gota, el alga sigue la luz, la levadura brota y hace burbujas."
+    },
+    {
+      "t": "1:40",
+      "que_pasa": "Explicar los 4 medidores en una línea cada uno."
+    },
+    {
+      "t": "2:00",
+      "que_pasa": "Primera división acelerada (solo en el tutorial)."
+    },
+    {
+      "t": "2:30",
+      "que_pasa": "Ofrecer notificaciones (opcional, máx. 2/día) y widget."
+    },
+    {
+      "t": "día 2",
+      "que_pasa": "Primer proyecto y primera resiembra guiada."
+    },
+    {
+      "t": "día 3",
+      "que_pasa": "Si no entró: latencia explicada en la Bitácora."
+    }
+  ],
+  "interfaz": {
+    "pantallas": [
+      {
+        "id": "placa",
+        "contenido": "Nombre y etapa; 4 medidores con ícono + número + barra; placa animada; 4 acciones; barra inferior"
+      },
+      {
+        "id": "microscopio",
+        "contenido": "Zoom 4×–100×; etiquetas ocultables; interacción según especie; guardar lámina"
+      },
+      {
+        "id": "ajustar_medio",
+        "contenido": "Curva real de tolerancia por parámetro con valor actual; deslizador"
+      },
+      {
+        "id": "bitacora",
+        "contenido": "Atlas, banco de cepas, proyectos, curva de crecimiento de la generación"
+      },
+      {
+        "id": "laboratorio",
+        "contenido": "Equipo, decoración, rango, tienda sin ventanas emergentes"
+      }
+    ],
+    "notificaciones": "Desactivadas por defecto; máx. 2 al día; nunca 22:00–8:00; tono informativo sin culpa",
+    "widget": "Android e iOS en la 1.0",
+    "reglas": [
+      "Botones ≥ 44 px",
+      "Estado nunca solo por color (ícono + número)",
+      "Texto ≥ 4,5:1 de contraste",
+      "Una mano, vertical"
+    ]
+  },
+  "monetizacion": {
+    "reglas": [
+      "Gratis y completo",
+      "Sin anuncios",
+      "Sin energía, temporizadores pagados ni cajas de botín",
+      "Sin suscripción",
+      "Lo que afecta el juego se gana jugando"
+    ],
+    "productos": [
+      {
+        "id": "laboratorio_completo",
+        "tipo": "no_consumible",
+        "precio_mxn": 99,
+        "precio_usd": 4.99,
+        "contenido": "3 ranuras de incubadora, refrigerador 14 días, marcos para láminas"
+      },
+      {
+        "id": "pack_decoracion_1..6",
+        "tipo": "no_consumible",
+        "precio_mxn": [
+          29,
+          49
+        ],
+        "contenido": "Muebles y pósters"
+      },
+      {
+        "id": "pack_batas_placas",
+        "tipo": "no_consumible",
+        "precio_mxn": 29
+      },
+      {
+        "id": "pack_fluorescentes_extra",
+        "tipo": "no_consumible",
+        "precio_mxn": 39,
+        "contenido": "4 colores fluorescentes visuales"
+      }
+    ]
+  },
+  "direccion_de_arte": {
+    "estado": "En prueba: dos direcciones (moderna e híbrida). El usuario prefiere la moderna; decisión final pendiente.",
+    "lienzo": "https://claude.ai/artifact/84oSw9f97h48UjsanuAWz4",
+    "reglas_comunes": [
+      "Sin ojos, boca ni gestos humanos",
+      "Colonias del color real de la especie (B. subtilis: blanquecina)",
+      "Toda imagen se rotula como ilustración, nunca micrografía",
+      "Barra de escala solo calculada con el tamaño real y marcada 'aprox.'",
+      "Movimiento solo si la especie es móvil",
+      "Revisión científica antes de la animación final"
+    ],
+    "moderno": {
+      "fuente": "Figtree",
+      "contorno": "uniforme 2 px, verde profundo",
+      "paleta": {
+        "fondo": "#F5EBDD",
+        "texto": "#33463F",
+        "contorno": "#526E67",
+        "menta": "#B8D8C5",
+        "azul_agua": "#8DBCC4",
+        "lavanda": "#B7A5CE",
+        "ambar": "#E6B77D"
+      },
+      "nota": "Los pasteles no sirven para texto (contraste 1,3–1,9:1): solo fondos, botones y barras."
+    },
+    "hibrido": {
+      "fuentes": {
+        "titulos_atlas": "Crimson Pro",
+        "interfaz": "Inter"
+      },
+      "contorno": "tinta sepia con trazo ligeramente irregular",
+      "paleta": {
+        "fondo": "#F4EDE1",
+        "texto": "#3B2F2A",
+        "pared": "#6D4C8E",
+        "citoplasma": "#9CC8C0",
+        "agar": "#E2C47E",
+        "eosina": "#E59AB0",
+        "menta": "#B8D8C5"
+      }
+    },
+    "piezas_piloto": [
+      "organismo b_subtilis (capas, 5 etapas de colonia, endospora, variante GFP)",
+      "pantalla placa",
+      "ficha del Atlas",
+      "laboratorio (pendiente)"
+    ],
+    "capas_animacion": [
+      {
+        "capa": "flagelos",
+        "nota": "pivote en la base; onda por vértices"
+      },
+      {
+        "capa": "pared_membrana",
+        "nota": "estática; deformación suave"
+      },
+      {
+        "capa": "nucleoide",
+        "nota": "ondulación lenta"
+      },
+      {
+        "capa": "ribosomas",
+        "nota": "partículas, deriva sutil"
+      }
+    ],
+    "nombres_archivo": "petri_[categoria]_[id]_[vista]_v[NN] (ej. petri_organism_bsubtilis_side_v01)"
+  },
+  "tecnico_godot": {
+    "motor": "Godot 4.7.x estable (MIT). GDScript con tipado estático. Renderizador Mobile; Compatibility como respaldo.",
+    "simulacion": "SimCore en GDScript sin nodos (RefCounted), paso de 10 min; al abrir la app simula el tiempo transcurrido (máx. 14 días) en < 200 ms; determinista.",
+    "reloj": "Time.get_unix_time_from_system() con protección: si retrocede o salta > 14 días, limitar y no dar premios.",
+    "datos": "JSON en res://data → Resources (.tres) con class_name mediante herramienta @tool.",
+    "guardado": "JSON versionado en user:// con migraciones; nube con complemento de Google Play Juegos e iCloud (validar en F1).",
+    "notificaciones": "Complemento Notification Scheduler (Android e iOS, MIT).",
+    "compras": "Complemento godot-iap (MIT): StoreKit 2 + Google Play Billing con una sola API GDScript.",
+    "widget": "Nativo fuera de Godot: Kotlin (Jetpack Glance) y Swift (WidgetKit) leen un resumen JSON que guarda el juego.",
+    "rendimiento": "Android 8+, 2 GB RAM, 30 fps, modo de bajo consumo, app ≤ 120 MB, sin procesos en segundo plano.",
+    "exportacion": "Android desde PC (SDK de Android). iOS requiere Mac con Xcode (prestada o en la nube) en F4.",
+    "localizacion": "TranslationServer con CSV: es-MX (MVP), en y pt-BR (1.0).",
+    "autoloads": [
+      "GameState",
+      "DataDB",
+      "SaveManager",
+      "Notifier",
+      "Store",
+      "Events"
+    ],
+    "estructura": {
+      "res://addons/": "godot-iap, notification-scheduler, gut",
+      "res://data/": "species.json, media.json, equipment.json, genes.json, events.json, projects.json, balance.json, i18n/*.csv",
+      "res://resources/": "SpeciesDef.gd, MediumDef.gd, EquipmentDef.gd (+ .tres)",
+      "res://scripts/sim/": "sim_core.gd, cardinal.gd, growth.gd, dormancy.gd, events.gd",
+      "res://scenes/": "plate.tscn, microscope.tscn, notebook.tscn, lab.tscn, tutorial.tscn",
+      "res://shaders/": "watercolor.gdshader, membrane.gdshader, paper.gdshader",
+      "res://tests/": "test_sim.gd",
+      "art_source/ (fuera de res://, con .gdignore)": "PSD/Krita originales"
+    },
+    "ejemplo_especie": {
+      "id": "a_fischeri",
+      "nombre_comun": "Vibrio luminoso",
+      "nombre_cientifico": "Aliivibrio fischeri",
+      "grupo": "bacteria_gram_neg_marina",
+      "bsl": 1,
+      "latencia": "fase_estacionaria",
+      "temperatura": {
+        "min": 4,
+        "opt": 24,
+        "max": 32
+      },
+      "ph": {
+        "min": 6.0,
+        "opt": 7.5,
+        "max": 9.0
+      },
+      "sal_pct": {
+        "min": 2.0,
+        "max": 3.0,
+        "requiere": true
+      },
+      "oxigeno": "facultativo",
+      "luz": null,
+      "medio": "medio_marino",
+      "td_real_min": 45,
+      "plasmidos": 2,
+      "rasgo": {
+        "id": "quorum_luz",
+        "etapa_min": 4
+      },
+      "version": "MVP",
+      "atlas": [
+        "atl_a_fischeri",
+        "atl_quorum"
+      ]
+    }
+  },
+  "produccion": {
+    "fases": [
+      {
+        "fase": "F0 Preproducción",
+        "semanas": "1–2",
+        "entregable": "GDD aprobado, estilo elegido, hoja de balance"
+      },
+      {
+        "fase": "F1 Prototipo",
+        "semanas": "3–10",
+        "entregable": "SimCore completo + 1 especie + placa + microscopio en gris; prueba de compras y notificaciones",
+        "criterio": "5 personas cuidan 7 días y quieren seguir"
+      },
+      {
+        "fase": "F2 MVP",
+        "semanas": "11–24",
+        "entregable": "4 especies, arte final, tutorial, refrigerador, latencia, 20 láminas, 12 proyectos"
+      },
+      {
+        "fase": "F3 Lanzamiento suave",
+        "semanas": "25–32",
+        "entregable": "Android en México, Colombia y Chile",
+        "criterio": "D1 ≥ 35 %, D7 ≥ 15 %"
+      },
+      {
+        "fase": "F4 Ampliación",
+        "semanas": "33–40",
+        "entregable": "iOS, +6 especies, arte en agar, widget, Laboratorio completo, en y pt-BR"
+      },
+      {
+        "fase": "F5 1.0 global",
+        "semanas": "40"
+      },
+      {
+        "fase": "F6 Actualizaciones",
+        "semanas": "42+",
+        "entregable": "Cada 6 semanas: 2 especies, proyectos, láminas"
+      }
+    ],
+    "equipo": [
+      "Programador Godot con exportación Android/iOS (≈ 42 semanas)",
+      "Ilustrador científico 2D (≈ 36 semanas)",
+      "Dueño del proyecto: diseño, QA, revisión científica"
+    ]
+  },
+  "kpis": [
+    {
+      "metrica": "D1",
+      "meta": "≥ 40 %",
+      "minimo": "30 %"
+    },
+    {
+      "metrica": "D7",
+      "meta": "≥ 18 %",
+      "minimo": "12 %"
+    },
+    {
+      "metrica": "D30",
+      "meta": "≥ 8 %",
+      "minimo": "5 %"
+    },
+    {
+      "metrica": "Visitas por día",
+      "meta": "≥ 2,5",
+      "minimo": "1,8"
+    },
+    {
+      "metrica": "Tutorial completado",
+      "meta": "≥ 85 %",
+      "minimo": "75 %"
+    },
+    {
+      "metrica": "Jugadores que pagan",
+      "meta": "≥ 4 %",
+      "minimo": "2 %"
+    },
+    {
+      "metrica": "Calificación",
+      "meta": "≥ 4,5",
+      "minimo": "4,2"
+    },
+    {
+      "metrica": "Sesiones sin fallos",
+      "meta": "≥ 99,5 %",
+      "minimo": "99 %"
+    }
+  ],
+  "riesgos": [
+    {
+      "riesgo": "Poco apego a un microbio sin cara",
+      "mitigacion": "Respuesta visible según especie, nombre propio, Bitácora; probar en F1"
+    },
+    {
+      "riesgo": "Retención baja",
+      "mitigacion": "Lanzamiento suave con metas; ajustar ritmo con la simulación"
+    },
+    {
+      "riesgo": "Errores científicos",
+      "mitigacion": "Revisión por especie; botón 'Reportar error científico'"
+    },
+    {
+      "riesgo": "Complementos de terceros (compras, notificaciones)",
+      "mitigacion": "Fijar versiones; prototipar en F1; plan B complemento propio Kotlin/Swift"
+    },
+    {
+      "riesgo": "iOS requiere Mac",
+      "mitigacion": "Android primero; Mac prestada o en la nube en F4"
+    },
+    {
+      "riesgo": "Dispersión entre proyectos",
+      "mitigacion": "Petri primero entre los juegos móviles"
+    }
+  ],
+  "instrucciones_para_claude_code": {
+    "orden_de_trabajo": [
+      "1. Crear proyecto Godot 4.7 (renderizador Mobile, vertical 1080×2340 base, stretch canvas_items/expand), estructura de 'tecnico_godot.estructura', autoloads vacíos y GUT.",
+      "2. Generar res://data/*.json desde 'especies', 'medios', 'equipo', 'genes_plasmidos', 'mutaciones', 'eventos', 'proyectos_ejemplo' y 'formulas'; clases Resource con validación.",
+      "3. Implementar SimCore (cardinal, Monod, desechos, latencia, etapas) y test_sim.gd que reproduzca 'simulacion_referencia' (±0,3 días).",
+      "4. Simulación offline al abrir la app con protección de reloj; guardado versionado.",
+      "5. Pantalla Placa en gris: 4 medidores, 4 acciones, placa con colonias por etapa (MultiMeshInstance2D o dibujo propio).",
+      "6. Microscopio con zoom y respuesta según 'movil'; Ajustar medio con curvas reales.",
+      "7. Latencia, refrigerador, resiembra (minijuego), eventos y 12 proyectos.",
+      "8. Prueba técnica de godot-iap y Notification Scheduler en un Android real antes de seguir con arte final."
+    ],
+    "reglas": [
+      "Tipado estático en GDScript; lógica fuera de la UI; señales y bus Events.",
+      "Fórmulas y valores solo en balance.json / data; nada de números mágicos.",
+      "No inventar datos biológicos; usar 'pendiente' cuando falte uno.",
+      "No animar movimiento en especies no móviles.",
+      "Todo texto con tr().",
+      "Respetar 'version' (MVP / 1.0 / Después) al elegir contenido."
+    ],
+    "definicion_de_hecho": "Sin advertencias, pruebas en verde, test_sim reproduce la referencia, 30 fps en un Android de 2 GB."
+  }
+}

@@ -1,0 +1,50 @@
+[
+ {
+  "id": "termotolerante",
+  "nombre": "Termotolerante",
+  "como": "3 días seguidos a menos de 3 °C de la T máx",
+  "efecto": "+3 °C a la T máx"
+ },
+ {
+  "id": "psicrotolerante",
+  "nombre": "Psicrotolerante",
+  "como": "3 días cerca de la T mín",
+  "efecto": "−3 °C a la T mín"
+ },
+ {
+  "id": "acidotolerante",
+  "nombre": "Acidotolerante",
+  "como": "3 días cerca del pH mín",
+  "efecto": "−0,5 al pH mín"
+ },
+ {
+  "id": "halotolerante",
+  "nombre": "Halotolerante",
+  "como": "3 días con sal alta",
+  "efecto": "+2 % de sal tolerada"
+ },
+ {
+  "id": "rapido",
+  "nombre": "Crecimiento rápido",
+  "como": "10 resiembras en una generación",
+  "efecto": "−10 % de tiempo de duplicación"
+ },
+ {
+  "id": "eficiente",
+  "nombre": "Eficiente",
+  "como": "Generación completa sin desperdiciar medio",
+  "efecto": "−15 % de consumo"
+ },
+ {
+  "id": "biopelicula",
+  "nombre": "Biopelícula",
+  "como": "Desechos > 70 % durante 2 días sin latencia",
+  "efecto": "Desechos frenan 30 % menos"
+ },
+ {
+  "id": "nadadora",
+  "nombre": "Nadadora",
+  "como": "Vínculo 100 en una generación",
+  "efecto": "Quimiotaxis más rápida; +Vínculo"
+ }
+]

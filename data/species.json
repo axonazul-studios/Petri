@@ -1,0 +1,787 @@
+[
+ {
+  "id": "b_subtilis",
+  "nombre_comun": "Bacilo del heno",
+  "nombre_cientifico": "Bacillus subtilis",
+  "grupo": "Bacteria Gram+",
+  "bsl": 1,
+  "latencia": "Endospora",
+  "temperatura": {
+   "min": 11,
+   "opt": 37,
+   "max": 52
+  },
+  "ph": {
+   "min": 5.5,
+   "opt": 7.0,
+   "max": 8.5
+  },
+  "sal": {
+   "min": 0.0,
+   "max": 7.0,
+   "requiere": false,
+   "por_verificar": true,
+   "texto": "0–7 % (por verificar)"
+  },
+  "oxigeno": "facultativo",
+  "oxigeno_texto": "Facultativo (prefiere O2)",
+  "luz": {
+   "fotosintetico": false,
+   "horas_luz": 0,
+   "horas_oscuridad": 0,
+   "texto": "No"
+  },
+  "medio": "lb",
+  "td_real_min": 30,
+  "td_juego_h": 6.09,
+  "movil": true,
+  "rasgo_unico": "Forma endosporas: la latencia más resistente del juego",
+  "version": "mvp",
+  "desbloqueo": "Inicial (a elegir)",
+  "revision_cientifica": "parcial",
+  "plasmidos": 2,
+  "arte": {
+   "forma": "bacilo",
+   "color": "#EEE9DD",
+   "borde": 0.2,
+   "largo_um": 4.0,
+   "ancho_um": 0.8
+  }
+ },
+ {
+  "id": "s_cerevisiae",
+  "nombre_comun": "Levadura de pan",
+  "nombre_cientifico": "Saccharomyces cerevisiae",
+  "grupo": "Hongo (levadura)",
+  "bsl": 1,
+  "latencia": "Ascosporas",
+  "temperatura": {
+   "min": 5,
+   "opt": 30,
+   "max": 40
+  },
+  "ph": {
+   "min": 3.0,
+   "opt": 5.0,
+   "max": 7.5
+  },
+  "sal": {
+   "min": 0.0,
+   "max": 8.0,
+   "requiere": false,
+   "por_verificar": false,
+   "texto": "0–8 %"
+  },
+  "oxigeno": "facultativo",
+  "oxigeno_texto": "Facultativo",
+  "luz": {
+   "fotosintetico": false,
+   "horas_luz": 0,
+   "horas_oscuridad": 0,
+   "texto": "No"
+  },
+  "medio": "ypd",
+  "td_real_min": 90,
+  "td_juego_h": 7.59,
+  "movil": false,
+  "rasgo_unico": "Se reproduce por gemación; fermenta y hace burbujas de CO₂",
+  "version": "mvp",
+  "desbloqueo": "Inicial (a elegir)",
+  "revision_cientifica": "pendiente",
+  "plasmidos": 2,
+  "arte": {
+   "forma": "levadura",
+   "color": "#F1E4C8",
+   "borde": 0.03,
+   "largo_um": 5.0,
+   "ancho_um": 4.0
+  }
+ },
+ {
+  "id": "c_reinhardtii",
+  "nombre_comun": "Alga de dos flagelos",
+  "nombre_cientifico": "Chlamydomonas reinhardtii",
+  "grupo": "Alga verde",
+  "bsl": 1,
+  "latencia": "Cigospora",
+  "temperatura": {
+   "min": 15,
+   "opt": 25,
+   "max": 35
+  },
+  "ph": {
+   "min": 5.5,
+   "opt": 7.0,
+   "max": 8.5
+  },
+  "sal": {
+   "min": 0.0,
+   "max": 0.5,
+   "requiere": false,
+   "por_verificar": false,
+   "texto": "0–0,5 %"
+  },
+  "oxigeno": "aerobio",
+  "oxigeno_texto": "Aerobio",
+  "luz": {
+   "fotosintetico": true,
+   "horas_luz": 12,
+   "horas_oscuridad": 12,
+   "texto": "Sí (12:12)"
+  },
+  "medio": "tap",
+  "td_real_min": 480,
+  "td_juego_h": 10.61,
+  "movil": true,
+  "rasgo_unico": "Fototaxis: nada hacia la luz de tu dedo",
+  "version": "mvp",
+  "desbloqueo": "Inicial (a elegir)",
+  "revision_cientifica": "pendiente",
+  "plasmidos": 0,
+  "arte": {
+   "forma": "alga_biflagelada",
+   "color": "#7FA65A",
+   "borde": 0.06,
+   "largo_um": 10.0,
+   "ancho_um": 8.0
+  }
+ },
+ {
+  "id": "a_fischeri",
+  "nombre_comun": "Vibrio luminoso",
+  "nombre_cientifico": "Aliivibrio fischeri",
+  "grupo": "Bacteria Gram− marina",
+  "bsl": 1,
+  "latencia": "Fase estacionaria",
+  "temperatura": {
+   "min": 4,
+   "opt": 24,
+   "max": 32
+  },
+  "ph": {
+   "min": 6.0,
+   "opt": 7.5,
+   "max": 9.0
+  },
+  "sal": {
+   "min": 2.0,
+   "max": 3.0,
+   "requiere": true,
+   "por_verificar": false,
+   "texto": "2–3 % (requiere)"
+  },
+  "oxigeno": "facultativo",
+  "oxigeno_texto": "Facultativo",
+  "luz": {
+   "fotosintetico": false,
+   "horas_luz": 0,
+   "horas_oscuridad": 0,
+   "texto": "No"
+  },
+  "medio": "marino",
+  "td_real_min": 45,
+  "td_juego_h": 6.61,
+  "movil": true,
+  "rasgo_unico": "Brilla solo cuando la colonia es densa (detección de quórum)",
+  "version": "mvp",
+  "desbloqueo": "Proyecto «Luz en la oscuridad»",
+  "revision_cientifica": "pendiente",
+  "plasmidos": 2,
+  "arte": {
+   "forma": "vibrio",
+   "color": "#ECE5D2",
+   "borde": 0.05,
+   "largo_um": 2.5,
+   "ancho_um": 0.7,
+   "brillo": "#7FE0D0"
+  }
+ },
+ {
+  "id": "e_coli",
+  "nombre_comun": "E. coli de laboratorio",
+  "nombre_cientifico": "Escherichia coli K-12",
+  "grupo": "Bacteria Gram−",
+  "bsl": 1,
+  "latencia": "Fase estacionaria",
+  "temperatura": {
+   "min": 8,
+   "opt": 37,
+   "max": 46
+  },
+  "ph": {
+   "min": 4.5,
+   "opt": 7.0,
+   "max": 9.0
+  },
+  "sal": {
+   "min": 0.0,
+   "max": 6.0,
+   "requiere": false,
+   "por_verificar": false,
+   "texto": "0–6 %"
+  },
+  "oxigeno": "facultativo",
+  "oxigeno_texto": "Facultativo",
+  "luz": {
+   "fotosintetico": false,
+   "horas_luz": 0,
+   "horas_oscuridad": 0,
+   "texto": "No"
+  },
+  "medio": "lb",
+  "td_real_min": 20,
+  "td_juego_h": 5.62,
+  "movil": true,
+  "rasgo_unico": "La más rápida; acepta 3 plásmidos en vez de 2",
+  "version": "v1",
+  "desbloqueo": "Banco de cepas con 2 entradas",
+  "revision_cientifica": "pendiente",
+  "plasmidos": 3,
+  "arte": {
+   "forma": "bacilo",
+   "color": "#EDE6D6",
+   "borde": 0.05,
+   "largo_um": 2.0,
+   "ancho_um": 0.8
+  }
+ },
+ {
+  "id": "l_plantarum",
+  "nombre_comun": "Lactobacilo del pepinillo",
+  "nombre_cientifico": "Lactiplantibacillus plantarum",
+  "grupo": "Bacteria Gram+",
+  "bsl": 1,
+  "latencia": "Fase estacionaria",
+  "temperatura": {
+   "min": 10,
+   "opt": 32,
+   "max": 45
+  },
+  "ph": {
+   "min": 3.4,
+   "opt": 6.0,
+   "max": 8.0
+  },
+  "sal": {
+   "min": 0.0,
+   "max": 8.0,
+   "requiere": false,
+   "por_verificar": false,
+   "texto": "0–8 %"
+  },
+  "oxigeno": "aerotolerante",
+  "oxigeno_texto": "Aerotolerante",
+  "luz": {
+   "fotosintetico": false,
+   "horas_luz": 0,
+   "horas_oscuridad": 0,
+   "texto": "No"
+  },
+  "medio": "mrs",
+  "td_real_min": 70,
+  "td_juego_h": 7.22,
+  "movil": false,
+  "rasgo_unico": "Acidifica su propio medio con ácido láctico",
+  "version": "v1",
+  "desbloqueo": "Proyecto «Pan casero»",
+  "revision_cientifica": "pendiente",
+  "plasmidos": 2,
+  "arte": {
+   "forma": "bacilo",
+   "color": "#F2EEE3",
+   "borde": 0.04,
+   "largo_um": 3.0,
+   "ancho_um": 0.9
+  }
+ },
+ {
+  "id": "h_salinarum",
+  "nombre_comun": "Arquea de las salinas",
+  "nombre_cientifico": "Halobacterium salinarum",
+  "grupo": "Arquea",
+  "bsl": 1,
+  "latencia": "Fase estacionaria",
+  "temperatura": {
+   "min": 25,
+   "opt": 42,
+   "max": 50
+  },
+  "ph": {
+   "min": 5.5,
+   "opt": 7.2,
+   "max": 8.0
+  },
+  "sal": {
+   "min": 20.0,
+   "max": 25.0,
+   "requiere": true,
+   "por_verificar": false,
+   "texto": "20–25 % (requiere)"
+  },
+  "oxigeno": "aerobio",
+  "oxigeno_texto": "Aerobio",
+  "luz": {
+   "fotosintetico": false,
+   "horas_luz": 0,
+   "horas_oscuridad": 0,
+   "texto": "Ayuda"
+  },
+  "medio": "halofilo",
+  "td_real_min": 360,
+  "td_juego_h": 10.02,
+  "movil": true,
+  "rasgo_unico": "Membrana púrpura que convierte luz en energía",
+  "version": "v1",
+  "desbloqueo": "Vínculo nivel 10",
+  "revision_cientifica": "pendiente",
+  "plasmidos": 2,
+  "arte": {
+   "forma": "bacilo",
+   "color": "#C9607A",
+   "borde": 0.05,
+   "largo_um": 5.0,
+   "ancho_um": 0.6
+  }
+ },
+ {
+  "id": "spirulina",
+  "nombre_comun": "Espirulina",
+  "nombre_cientifico": "Limnospira platensis",
+  "grupo": "Cianobacteria",
+  "bsl": 1,
+  "latencia": "Fase estacionaria",
+  "temperatura": {
+   "min": 20,
+   "opt": 35,
+   "max": 40
+  },
+  "ph": {
+   "min": 8.5,
+   "opt": 9.8,
+   "max": 11.0
+  },
+  "sal": {
+   "min": 1.0,
+   "max": 3.0,
+   "requiere": false,
+   "por_verificar": false,
+   "texto": "1–3 %"
+  },
+  "oxigeno": "aerobio",
+  "oxigeno_texto": "Aerobio",
+  "luz": {
+   "fotosintetico": true,
+   "horas_luz": 16,
+   "horas_oscuridad": 8,
+   "texto": "Sí (16:8)"
+  },
+  "medio": "zarrouk",
+  "td_real_min": 1440,
+  "td_juego_h": 12.0,
+  "movil": true,
+  "rasgo_unico": "Filamento en espiral que vive en agua muy alcalina",
+  "version": "v1",
+  "desbloqueo": "Proyecto «Superalimento»",
+  "revision_cientifica": "pendiente",
+  "plasmidos": 0,
+  "arte": {
+   "forma": "filamento",
+   "color": "#3F7F6A",
+   "borde": 0.1,
+   "largo_um": 300.0,
+   "ancho_um": 8.0
+  }
+ },
+ {
+  "id": "euglena",
+  "nombre_comun": "Euglena",
+  "nombre_cientifico": "Euglena gracilis",
+  "grupo": "Protista",
+  "bsl": 1,
+  "latencia": "Quiste",
+  "temperatura": {
+   "min": 15,
+   "opt": 26,
+   "max": 33
+  },
+  "ph": {
+   "min": 3.0,
+   "opt": 5.0,
+   "max": 8.0
+  },
+  "sal": {
+   "min": 0.0,
+   "max": 0.5,
+   "requiere": false,
+   "por_verificar": false,
+   "texto": "0–0,5 %"
+  },
+  "oxigeno": "aerobio",
+  "oxigeno_texto": "Aerobio",
+  "luz": {
+   "fotosintetico": false,
+   "horas_luz": 0,
+   "horas_oscuridad": 0,
+   "texto": "Opcional"
+  },
+  "medio": "euglena",
+  "td_real_min": 900,
+  "td_juego_h": 12.0,
+  "movil": true,
+  "rasgo_unico": "Mixótrofa: come o hace fotosíntesis; cambia de forma",
+  "version": "v1",
+  "desbloqueo": "Microscopio nivel 2",
+  "revision_cientifica": "pendiente",
+  "plasmidos": 0,
+  "arte": {
+   "forma": "euglena",
+   "color": "#6C9B4F",
+   "borde": 0.1,
+   "largo_um": 50.0,
+   "ancho_um": 10.0
+  }
+ },
+ {
+  "id": "paramecium",
+  "nombre_comun": "Paramecio",
+  "nombre_cientifico": "Paramecium caudatum",
+  "grupo": "Protista ciliado",
+  "bsl": 1,
+  "latencia": "Fase de ayuno",
+  "temperatura": {
+   "min": 10,
+   "opt": 25,
+   "max": 32
+  },
+  "ph": {
+   "min": 6.0,
+   "opt": 7.0,
+   "max": 8.0
+  },
+  "sal": {
+   "min": 0.0,
+   "max": 0.3,
+   "requiere": false,
+   "por_verificar": false,
+   "texto": "0–0,3 %"
+  },
+  "oxigeno": "aerobio",
+  "oxigeno_texto": "Aerobio",
+  "luz": {
+   "fotosintetico": false,
+   "horas_luz": 0,
+   "horas_oscuridad": 0,
+   "texto": "No"
+  },
+  "medio": "infusion",
+  "td_real_min": 1200,
+  "td_juego_h": 12.0,
+  "movil": true,
+  "rasgo_unico": "Depredador: se alimenta de bacterias de tu banco de cepas",
+  "version": "v1",
+  "desbloqueo": "Banco de cepas con 4 entradas",
+  "revision_cientifica": "pendiente",
+  "plasmidos": 0,
+  "arte": {
+   "forma": "ciliado",
+   "color": "#E8E1D0",
+   "borde": 0.1,
+   "largo_um": 200.0,
+   "ancho_um": 50.0
+  }
+ },
+ {
+  "id": "streptomyces",
+  "nombre_comun": "Estreptomiceto",
+  "nombre_cientifico": "Streptomyces coelicolor",
+  "grupo": "Actinobacteria",
+  "bsl": 1,
+  "latencia": "Esporas aéreas",
+  "temperatura": {
+   "min": 10,
+   "opt": 30,
+   "max": 37
+  },
+  "ph": {
+   "min": 6.0,
+   "opt": 7.0,
+   "max": 8.5
+  },
+  "sal": {
+   "min": 0.0,
+   "max": 5.0,
+   "requiere": false,
+   "por_verificar": false,
+   "texto": "0–5 %"
+  },
+  "oxigeno": "aerobio",
+  "oxigeno_texto": "Aerobio estricto",
+  "luz": {
+   "fotosintetico": false,
+   "horas_luz": 0,
+   "horas_oscuridad": 0,
+   "texto": "No"
+  },
+  "medio": "soya_manitol",
+  "td_real_min": 300,
+  "td_juego_h": 9.66,
+  "movil": false,
+  "rasgo_unico": "Huele a tierra mojada; su pigmento azul es un antibiótico que frena contaminantes",
+  "version": "despues",
+  "desbloqueo": "Actualización 1",
+  "revision_cientifica": "pendiente",
+  "plasmidos": 2,
+  "arte": {
+   "forma": "hifas",
+   "color": "#4A6FA5",
+   "borde": 0.25,
+   "largo_um": 20.0,
+   "ancho_um": 1.0
+  }
+ },
+ {
+  "id": "janthinobacterium",
+  "nombre_comun": "Bacteria violeta del frío",
+  "nombre_cientifico": "Janthinobacterium lividum",
+  "grupo": "Bacteria Gram−",
+  "bsl": 1,
+  "latencia": "Fase estacionaria",
+  "temperatura": {
+   "min": 2,
+   "opt": 25,
+   "max": 32
+  },
+  "ph": {
+   "min": 5.5,
+   "opt": 7.0,
+   "max": 8.5
+  },
+  "sal": {
+   "min": 0.0,
+   "max": 2.0,
+   "requiere": false,
+   "por_verificar": false,
+   "texto": "0–2 %"
+  },
+  "oxigeno": "aerobio",
+  "oxigeno_texto": "Aerobio",
+  "luz": {
+   "fotosintetico": false,
+   "horas_luz": 0,
+   "horas_oscuridad": 0,
+   "texto": "No"
+  },
+  "medio": "r2a",
+  "td_real_min": 90,
+  "td_juego_h": 7.59,
+  "movil": true,
+  "rasgo_unico": "Pigmento violeta; sigue creciendo en el refrigerador",
+  "version": "despues",
+  "desbloqueo": "Actualización 1",
+  "revision_cientifica": "pendiente",
+  "plasmidos": 2,
+  "arte": {
+   "forma": "bacilo",
+   "color": "#6B4A9A",
+   "borde": 0.05,
+   "largo_um": 3.0,
+   "ancho_um": 0.8
+  }
+ },
+ {
+  "id": "t_aquaticus",
+  "nombre_comun": "Bacteria de aguas termales",
+  "nombre_cientifico": "Thermus aquaticus",
+  "grupo": "Bacteria Gram−",
+  "bsl": 1,
+  "latencia": "Fase estacionaria",
+  "temperatura": {
+   "min": 40,
+   "opt": 70,
+   "max": 79
+  },
+  "ph": {
+   "min": 6.0,
+   "opt": 7.5,
+   "max": 9.5
+  },
+  "sal": {
+   "min": 0.0,
+   "max": 1.0,
+   "requiere": false,
+   "por_verificar": false,
+   "texto": "0–1 %"
+  },
+  "oxigeno": "aerobio",
+  "oxigeno_texto": "Aerobio",
+  "luz": {
+   "fotosintetico": false,
+   "horas_luz": 0,
+   "horas_oscuridad": 0,
+   "texto": "No"
+  },
+  "medio": "thermus",
+  "td_real_min": 50,
+  "td_juego_h": 6.75,
+  "movil": false,
+  "rasgo_unico": "Vive a 70 °C; su enzima Taq hizo posible la PCR",
+  "version": "despues",
+  "desbloqueo": "Actualización 2",
+  "revision_cientifica": "pendiente",
+  "plasmidos": 2,
+  "arte": {
+   "forma": "bacilo",
+   "color": "#E8C96A",
+   "borde": 0.05,
+   "largo_um": 5.0,
+   "ancho_um": 0.6
+  }
+ },
+ {
+  "id": "deinococcus",
+  "nombre_comun": "Bacteria indestructible",
+  "nombre_cientifico": "Deinococcus radiodurans",
+  "grupo": "Bacteria Gram+",
+  "bsl": 1,
+  "latencia": "Fase estacionaria",
+  "temperatura": {
+   "min": 10,
+   "opt": 30,
+   "max": 39
+  },
+  "ph": {
+   "min": 6.0,
+   "opt": 7.0,
+   "max": 8.0
+  },
+  "sal": {
+   "min": 0.0,
+   "max": 3.0,
+   "requiere": false,
+   "por_verificar": false,
+   "texto": "0–3 %"
+  },
+  "oxigeno": "aerobio",
+  "oxigeno_texto": "Aerobio",
+  "luz": {
+   "fotosintetico": false,
+   "horas_luz": 0,
+   "horas_oscuridad": 0,
+   "texto": "No"
+  },
+  "medio": "tgy",
+  "td_real_min": 100,
+  "td_juego_h": 7.75,
+  "movil": false,
+  "rasgo_unico": "Resiste radiación extrema y repara su ADN; forma tétradas",
+  "version": "despues",
+  "desbloqueo": "Actualización 2",
+  "revision_cientifica": "pendiente",
+  "plasmidos": 2,
+  "arte": {
+   "forma": "tetrada",
+   "color": "#E59A8A",
+   "borde": 0.04,
+   "largo_um": 2.5,
+   "ancho_um": 2.5
+  }
+ },
+ {
+  "id": "volvox",
+  "nombre_comun": "Volvox",
+  "nombre_cientifico": "Volvox carteri",
+  "grupo": "Alga colonial",
+  "bsl": 1,
+  "latencia": "Cigospora",
+  "temperatura": {
+   "min": 20,
+   "opt": 28,
+   "max": 35
+  },
+  "ph": {
+   "min": 6.5,
+   "opt": 7.5,
+   "max": 8.5
+  },
+  "sal": {
+   "min": 0.0,
+   "max": 0.3,
+   "requiere": false,
+   "por_verificar": false,
+   "texto": "0–0,3 %"
+  },
+  "oxigeno": "aerobio",
+  "oxigeno_texto": "Aerobio",
+  "luz": {
+   "fotosintetico": true,
+   "horas_luz": 16,
+   "horas_oscuridad": 8,
+   "texto": "Sí (16:8)"
+  },
+  "medio": "volvox",
+  "td_real_min": 2880,
+  "td_juego_h": 12.0,
+  "movil": true,
+  "rasgo_unico": "Esfera de miles de células con colonias hijas dentro",
+  "version": "despues",
+  "desbloqueo": "Actualización 3",
+  "revision_cientifica": "pendiente",
+  "plasmidos": 0,
+  "arte": {
+   "forma": "esfera_colonial",
+   "color": "#5E9A4E",
+   "borde": 0.03,
+   "largo_um": 500.0,
+   "ancho_um": 500.0
+  }
+ },
+ {
+  "id": "physarum",
+  "nombre_comun": "Moho mucilaginoso",
+  "nombre_cientifico": "Physarum polycephalum",
+  "grupo": "Amebozoo (plasmodio)",
+  "bsl": 1,
+  "latencia": "Esclerocio",
+  "temperatura": {
+   "min": 10,
+   "opt": 24,
+   "max": 30
+  },
+  "ph": {
+   "min": 4.0,
+   "opt": 5.5,
+   "max": 7.5
+  },
+  "sal": {
+   "min": 0.0,
+   "max": 0.5,
+   "requiere": false,
+   "por_verificar": false,
+   "texto": "0–0,5 %"
+  },
+  "oxigeno": "aerobio",
+  "oxigeno_texto": "Aerobio",
+  "luz": {
+   "fotosintetico": false,
+   "horas_luz": 0,
+   "horas_oscuridad": 0,
+   "texto": "Prefiere oscuridad"
+  },
+  "medio": "avena",
+  "td_real_min": 600,
+  "td_juego_h": 11.09,
+  "movil": true,
+  "rasgo_unico": "Una sola célula gigante que resuelve laberintos para llegar a la avena",
+  "version": "despues",
+  "desbloqueo": "Actualización 3",
+  "revision_cientifica": "pendiente",
+  "plasmidos": 0,
+  "arte": {
+   "forma": "plasmodio",
+   "color": "#E8C33A",
+   "borde": 0.35,
+   "largo_um": 5000.0,
+   "ancho_um": 5000.0
+  }
+ }
+]

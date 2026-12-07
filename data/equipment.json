@@ -1,0 +1,65 @@
+[
+ {
+  "id": "incubadora",
+  "nombre": "Incubadora",
+  "niveles": 5,
+  "efecto": "Mantiene la temperatura; niveles 2–5 resisten apagones y olas de calor",
+  "nivel_inicial": 1
+ },
+ {
+  "id": "agitador",
+  "nombre": "Agitador orbital",
+  "niveles": 3,
+  "efecto": "Oxigena solo cada 8 h",
+  "nivel_inicial": 0
+ },
+ {
+  "id": "lampara",
+  "nombre": "Lámpara con temporizador",
+  "niveles": 3,
+  "efecto": "Ciclo de luz automático",
+  "nivel_inicial": 0
+ },
+ {
+  "id": "dosificador",
+  "nombre": "Dosificador de pH",
+  "niveles": 3,
+  "efecto": "Corrige el pH una vez al día",
+  "nivel_inicial": 0
+ },
+ {
+  "id": "bomba",
+  "nombre": "Bomba de medio",
+  "niveles": 3,
+  "efecto": "Alimenta una vez al día (no reemplaza las visitas)",
+  "nivel_inicial": 0
+ },
+ {
+  "id": "campana",
+  "nombre": "Campana de flujo laminar",
+  "niveles": 3,
+  "efecto": "−30/−60/−90 % de contaminación",
+  "nivel_inicial": 0
+ },
+ {
+  "id": "refrigerador",
+  "nombre": "Refrigerador",
+  "niveles": 2,
+  "efecto": "Pausa 3 → 7 días (14 con Laboratorio completo)",
+  "nivel_inicial": 1
+ },
+ {
+  "id": "microscopio",
+  "nombre": "Microscopio",
+  "niveles": 4,
+  "efecto": "40× → 100× → contraste de fases → fluorescencia (ve los genes)",
+  "nivel_inicial": 2
+ },
+ {
+  "id": "camara",
+  "nombre": "Cámara",
+  "niveles": 2,
+  "efecto": "Láminas con marco editorial (marcadas como ilustración); video corto",
+  "nivel_inicial": 0
+ }
+]
