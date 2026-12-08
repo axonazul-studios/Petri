@@ -21,10 +21,10 @@ jobs:
     timeout-minutes: 30
     steps:
       - name: Obtener el proyecto
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Java 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "17"
@@ -66,8 +66,19 @@ jobs:
           } > "$HOME/.config/godot/editor_settings-4.7.tres"
           if [ -n "$KEYSTORE_B64" ] && [ -n "$KEYSTORE_PASS" ]; then
             echo "Usando la llave de firma guardada en los secretos del repositorio."
-            echo "$KEYSTORE_B64" | base64 -d > "$HOME/petri.keystore"
-            pass="$KEYSTORE_PASS"
+            # Quita espacios y saltos de línea que se cuelan al copiar y pegar.
+            b64="$(printf '%s' "$KEYSTORE_B64" | tr -d '[:space:]')"
+            pass="$(printf '%s' "$KEYSTORE_PASS" | tr -d '[:space:]')"
+            echo "Largo del secreto ANDROID_KEYSTORE_BASE64: ${#b64} (esperado 3488); de la contraseña: ${#pass} (esperado 24)."
+            if ! printf '%s' "$b64" | base64 -d > "$HOME/petri.keystore" 2>/dev/null; then
+              echo "::error::El secreto ANDROID_KEYSTORE_BASE64 no es base64 válido (largo ${#b64}, esperado 3488). Vuelve a pegar el contenido completo de ANDROID_KEYSTORE_BASE64.txt."
+              exit 1
+            fi
+            if ! keytool -list -keystore "$HOME/petri.keystore" -storepass "$pass" -alias petri > /dev/null 2>&1; then
+              echo "::error::La llave no abre con ANDROID_KEYSTORE_PASSWORD (largo ${#pass}, esperado 24) o no tiene el alias petri. Revisa que los dos secretos sean de la misma llave."
+              exit 1
+            fi
+            echo "::notice::APK firmado con la llave fija del repositorio."
           else
             echo "::warning::No hay llave en los secretos: se crea una temporal. Para instalar una versión nueva tendrás que desinstalar la anterior (lee LEEME.md)."
             pass="petri-temporal"
