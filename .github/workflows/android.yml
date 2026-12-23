@@ -98,6 +98,10 @@ jobs:
         run: |
           "$HOME/godot/godot" --headless --path . -s res://tests/test_sim.gd
 
+      - name: Pruebas de placas, guardado y pantallas
+        run: |
+          timeout 180 "$HOME/godot/godot" --headless --path . res://tests/test_estado.tscn
+
       - name: Exportar APK
         run: |
           set -e
@@ -117,7 +121,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          tag="v0.1.${{ github.run_number }}"
-          gh release create "$tag" build/Petri.apk#Petri-${tag}.apk \
-            --title "Petri 0.1 (compilación ${{ github.run_number }})" \
-            --notes "APK compilado automáticamente desde ${{ github.sha }}. Descárgalo en tu Android y ábrelo para instalarlo (permite instalar apps de origen desconocido)."
+          tag="v0.2.0-prueba.${{ github.run_number }}"
+          gh release create "$tag" build/Petri.apk#Petri-${tag}.apk --prerelease --target "${{ github.sha }}" \
+            --title "Petri 0.2 de prueba (compilación ${{ github.run_number }})" \
+            --notes "Versión de prueba: se instala como app aparte («Petri 0.2 prueba») y no toca la 0.1.4. APK compilado automáticamente desde ${{ github.sha }}. Descárgalo en tu Android y ábrelo para instalarlo (permite instalar apps de origen desconocido)."
