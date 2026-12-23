@@ -9,6 +9,7 @@ signal dropped(medium_id: String)
 var plate: PlateState = null
 var sp: Dictionary = {}
 var dark: bool = false
+var mini: bool = false  ## versión pequeña (pedestal, incubadora): no responde al toque
 var time: float = 0.0
 var pulse: float = 0.0
 var colonies: Array = []
@@ -19,10 +20,14 @@ var particles: Array = []  ## {pos, vel, edad, tipo}
 var light_spot: Vector2 = Vector2(-1, -1)
 var light_t: float = 0.0
 var _built_seed: int = -1
+var _press_pos: Vector2 = Vector2(-9999, -9999)
 
 
 func _ready() -> void:
-	mouse_filter = Control.MOUSE_FILTER_STOP
+	if mini:
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		return
+	mouse_filter = Control.MOUSE_FILTER_PASS
 	custom_minimum_size = Vector2(0, 760)
 
 
@@ -87,10 +92,13 @@ func _process(delta: float) -> void:
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		var mb: InputEventMouseButton = event
-		if mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT:
-			if _to_unit(mb.position).length() <= 1.0:
-				tapped.emit(mb.position)
-				accept_event()
+		if mb.button_index != MOUSE_BUTTON_LEFT:
+			return
+		# Se acaricia al soltar y solo si el dedo casi no se movió: arrastrar desliza la pantalla.
+		if mb.pressed:
+			_press_pos = mb.global_position
+		elif _press_pos.distance_to(mb.global_position) < 24.0 and _to_unit(mb.position).length() <= 1.0:
+			tapped.emit(mb.position)
 
 
 func _can_drop_data(_at_position: Vector2, data: Variant) -> bool:
@@ -133,7 +141,7 @@ func react(at: Vector2) -> void:
 
 
 func _radius() -> float:
-	return minf(size.x, size.y) * 0.5 - 16.0
+	return minf(size.x, size.y) * 0.5 - (4.0 if mini else 16.0)
 
 
 func _to_unit(pos: Vector2) -> Vector2:
@@ -153,7 +161,7 @@ func _draw() -> void:
 	var c: Vector2 = size * 0.5
 	var big: float = _radius()
 	var agar_r: float = big * 0.9
-	draw_circle(c + Vector2(10, 16), big, Color(0, 0, 0, 0.08))
+	draw_circle(c + (Vector2(3, 5) if mini else Vector2(10, 16)), big, Color(0, 0, 0, 0.08))
 	draw_circle(c, big, Pal.GLASS)
 	var medium: Dictionary = DataDB.media.get(plate.medium_id if plate != null else "lb", {})
 	var agar: Color = Color(str(medium.get("color", "#E6D3A3")))
@@ -281,7 +289,8 @@ func _draw() -> void:
 func _draw_rims(c: Vector2, big: float, agar_r: float) -> void:
 	draw_arc(c, agar_r, 0, TAU, 96, Color(Pal.LINE, 0.6), 2.0, true)
 	draw_arc(c, big, 0, TAU, 96, Pal.LINE, 4.0, true)
-	draw_arc(c, big - 14.0, deg_to_rad(200), deg_to_rad(250), 24, Color(1, 1, 1, 0.8), 8.0, true)
+	var gl: float = maxf(5.0, big * 0.035)
+	draw_arc(c, big - gl, deg_to_rad(200), deg_to_rad(250), 24, Color(1, 1, 1, 0.8), gl * 0.6, true)
 
 
 func _shape(pos: Vector2, r: float, noise: PackedFloat32Array, edge: float, rot: float) -> PackedVector2Array:

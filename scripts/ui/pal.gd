@@ -17,6 +17,11 @@ const GLASS: Color = Color("#DDEAF0")
 const TRACK: Color = Color("#E8DDCC")
 const DISABLED: Color = Color("#E6DED2")
 
+const GREEN: Color = Color("#7FBF8E")
+const ICE: Color = Color("#BFE3F0")
+const PEACH: Color = Color("#F6E1C2")
+const WALL: Color = Color("#F1E4CF")
+
 const FS: int = 40  ## tamaño de letra base (lienzo 1080 px de ancho)
 const FS_SMALL: int = 32
 const FS_TITLE: int = 56
@@ -69,6 +74,9 @@ static func build_theme() -> Theme:
 	for c: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:
 		t.set_color(c, "Button", TEXT)
 	t.set_color("font_disabled_color", "Button", Color("#6E7873"))
+
+	for c2: String in ["Button", "AccentButton", "FlatButton"]:
+		t.set_font("font", c2, bold())
 
 	# Botón de acento (ámbar) y botón plano.
 	t.set_type_variation("AccentButton", "Button")
@@ -130,6 +138,69 @@ static func label(text: String, size: int = FS, color: Color = TEXT, wrap: bool 
 	return l
 
 
+static var _bold: FontVariation = null
+
+
+static func bold() -> Font:
+	if _bold == null:
+		_bold = FontVariation.new()
+		_bold.base_font = ThemeDB.fallback_font
+		_bold.variation_embolden = 0.55
+	return _bold
+
+
+static func title(text: String, size: int = FS_TITLE, wrap: bool = false) -> Label:
+	var l: Label = label(text, size, TEXT, wrap)
+	l.add_theme_font_override("font", bold())
+	return l
+
+
+## Pastilla pequeña con texto (estado, dato, etiqueta).
+static func pill(text: String, bg: Color = CARD, size: int = 28, border: Color = LINE) -> PanelContainer:
+	var p: PanelContainer = PanelContainer.new()
+	var st: StyleBoxFlat = box(bg, border, 2, 22, 0)
+	st.content_margin_left = 18
+	st.content_margin_right = 18
+	st.content_margin_top = 4
+	st.content_margin_bottom = 6
+	p.add_theme_stylebox_override("panel", st)
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	p.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	p.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var l: Label = label(text, size)
+	l.add_theme_font_override("font", bold())
+	p.add_child(l)
+	return p
+
+
+static func panel(bg: Color, border: Color = LINE, bw: int = 3, radius: int = 36, margin: int = 24) -> PanelContainer:
+	var p: PanelContainer = PanelContainer.new()
+	p.add_theme_stylebox_override("panel", box(bg, border, bw, radius, margin))
+	p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	return p
+
+
+static func grid(columns: int, sep: int = 16) -> GridContainer:
+	var g: GridContainer = GridContainer.new()
+	g.columns = columns
+	g.add_theme_constant_override("h_separation", sep)
+	g.add_theme_constant_override("v_separation", sep)
+	g.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	return g
+
+
+## Botón invisible que cubre un panel completo: hace tocable una tarjeta.
+static func tap_area(panel_node: Control, cb: Callable) -> Button:
+	var b: Button = Button.new()
+	b.flat = true
+	b.focus_mode = Control.FOCUS_NONE
+	for st: String in ["normal", "hover", "pressed", "hover_pressed", "disabled", "focus"]:
+		b.add_theme_stylebox_override(st, StyleBoxEmpty.new())
+	b.pressed.connect(cb)
+	panel_node.add_child(b)
+	return b
+
+
 static func button(text: String, cb: Callable, variation: String = "", size: int = FS) -> Button:
 	var bt: Button = Button.new()
 	bt.text = text
@@ -139,6 +210,18 @@ static func button(text: String, cb: Callable, variation: String = "", size: int
 		bt.theme_type_variation = variation
 	bt.pressed.connect(cb)
 	bt.focus_mode = Control.FOCUS_NONE
+	return bt
+
+
+## Pastilla tocable (objetivos, luces, filtros, cambio de placa).
+static func chip(text: String, on: bool, cb: Callable, size: int = 32) -> Button:
+	var bt: Button = button(text, cb, "", size)
+	bt.custom_minimum_size = Vector2(0, 92)
+	var st: StyleBoxFlat = box(MINT if on else CARD, LINE, 4 if on else 2, 32, 0)
+	st.content_margin_left = 28
+	st.content_margin_right = 28
+	for n: String in ["normal", "hover", "pressed", "hover_pressed"]:
+		bt.add_theme_stylebox_override(n, st)
 	return bt
 
 
@@ -178,6 +261,15 @@ static func clear(node: Node) -> void:
 
 static func num(v: float, decimals: int = 1) -> String:
 	return String.num(v, decimals).replace(".", ",")
+
+
+## "2026-12-12" -> "12 dic 2026"
+static func date(iso: String) -> String:
+	var p: PackedStringArray = iso.split("-")
+	if p.size() != 3:
+		return iso
+	var months: Array = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
+	return "%d %s %s" % [int(p[2]), months[clampi(int(p[1]) - 1, 0, 11)], p[0]]
 
 
 static func hex(c: String) -> Color:

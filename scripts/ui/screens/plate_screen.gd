@@ -27,6 +27,7 @@ func _ready() -> void:
 	horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	var root: VBoxContainer = Pal.vbox(20)
 	add_child(root)
+	root.add_child(PlateChips.new())
 
 	hint_panel = Pal.card("HintPanel")
 	var hv: VBoxContainer = Pal.vbox(12)
@@ -42,7 +43,7 @@ func _ready() -> void:
 	head.add_child(hvb)
 	var row: HBoxContainer = Pal.hbox(12)
 	hvb.add_child(row)
-	name_label = Pal.label("", Pal.FS_TITLE)
+	name_label = Pal.title("", Pal.FS_TITLE)
 	row.add_child(name_label)
 	row.add_child(Pal.spacer())
 	time_label = Pal.label("", 30, Pal.MUTED)
@@ -114,6 +115,7 @@ func _ready() -> void:
 	Events.plate_updated.connect(refresh, CONNECT_DEFERRED)
 	Events.plate_created.connect(refresh, CONNECT_DEFERRED)
 	Events.tutorial_changed.connect(func(_s: int) -> void: refresh(), CONNECT_DEFERRED)
+	visibility_changed.connect(refresh)
 	refresh()
 
 

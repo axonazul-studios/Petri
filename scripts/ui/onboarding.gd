@@ -3,6 +3,7 @@ extends Control
 ## Inicio: animación de la caja que se abre, elegir mascota y nombrarla.
 
 signal done(species_id: String, pet_name: String)
+signal cancelled
 
 const DIFICULTAD: Dictionary = {
 	"b_subtilis": "Fácil", "s_cerevisiae": "Media", "c_reinhardtii": "Tranquila", "a_fischeri": "Necesita sal",
@@ -35,6 +36,7 @@ var box: VBoxContainer
 var chosen: String = ""
 var name_edit: LineEdit
 var first_time: bool = true
+var can_cancel: bool = false  ## al sembrar otra cepa se puede volver sin elegir
 
 
 func _ready() -> void:
@@ -86,7 +88,7 @@ func _show_intro() -> void:
 
 func _show_choose() -> void:
 	Pal.clear(box)
-	box.add_child(Pal.label(tr("Elige tu mascota"), Pal.FS_TITLE))
+	box.add_child(Pal.title(tr("Elige tu mascota") if not can_cancel else tr("Siembra una cepa nueva"), Pal.FS_TITLE, true))
 	box.add_child(Pal.label(tr("Todas son de nivel de bioseguridad 1: inofensivas."), 32, Pal.MUTED, true))
 	for id: String in GameState.unlocked_species:
 		if not DataDB.is_mvp(id):
@@ -95,27 +97,39 @@ func _show_choose() -> void:
 		var card: PanelContainer = Pal.card()
 		var v: VBoxContainer = Pal.vbox(10)
 		card.add_child(v)
-		var top: HBoxContainer = Pal.hbox(12)
+		var top: HBoxContainer = Pal.hbox(20)
 		v.add_child(top)
-		top.add_child(Pal.label(str(sp["nombre_comun"]), 48))
-		top.add_child(Pal.spacer())
-		top.add_child(Pal.label(tr(str(DIFICULTAD.get(id, ""))), 32, Pal.MUTED))
+		top.add_child(Art.mascot(id, "", 150))
+		var tl: Label = Pal.title(str(sp["nombre_comun"]), 46, true)
+		tl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		top.add_child(tl)
+		top.add_child(Pal.pill(tr(str(DIFICULTAD.get(id, ""))), Pal.BG, 30))
 		v.add_child(Pal.label(str(sp["nombre_cientifico"]) + " · " + str(sp["grupo"]), 30, Pal.MUTED, true))
 		v.add_child(Pal.label(str(sp["rasgo_unico"]), 34, Pal.TEXT, true))
-		var info: String = tr("Duplica cada %s h de juego · Medio %s · Óptimo %d °C") % [Pal.num(float(sp["td_juego_h"]), 1), DataDB.medium_name(str(sp["medio"])), int(sp["temperatura"]["opt"])]
+		var info: String = tr("Duplica cada %s h de juego · Medio: %s · Óptimo %d °C") % [Pal.num(float(sp["td_juego_h"]), 1), DataDB.medium_name(str(sp["medio"])).trim_prefix("Medio "), int(sp["temperatura"]["opt"])]
 		v.add_child(Pal.label(info, 30, Pal.MUTED, true))
 		var bt: Button = Pal.button(tr("Elegir"), _choose.bind(id))
 		v.add_child(bt)
 		box.add_child(card)
 	var later: Label = Pal.label(tr("Más especies llegan con proyectos y en la versión 1.0."), 30, Pal.MUTED, true)
 	box.add_child(later)
+	if can_cancel:
+		box.add_child(Pal.button(tr("Volver a la incubadora"), cancel, "FlatButton"))
+
+
+func cancel() -> void:
+	cancelled.emit()
+	queue_free()
 
 
 func _choose(id: String) -> void:
 	chosen = id
 	Pal.clear(box)
 	var sp: Dictionary = DataDB.sp(id)
-	box.add_child(Pal.label(tr("Ponle nombre"), Pal.FS_TITLE))
+	box.add_child(Pal.title(tr("Ponle nombre"), Pal.FS_TITLE))
+	var pet: Control = Art.mascot(id, "feliz", 420)
+	pet.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	box.add_child(pet)
 	box.add_child(Pal.label(tr("Tu %s (%s) está a punto de llegar a su placa de %s.") % [str(sp["nombre_comun"]).to_lower(), str(sp["nombre_cientifico"]), DataDB.medium_name(str(sp["medio"]))], 36, Pal.TEXT, true))
 	name_edit = LineEdit.new()
 	name_edit.text = str(NOMBRES.get(id, "Cepa"))
