@@ -1,0 +1,114 @@
+{
+ "_nota": "Cambios de la 0.2 sobre las tablas del GDD (varios son provisionales). gen_data.py los aplica al final.",
+ "balance": {
+  "_nota_0.2": "Valores provisionales de la propuesta de sistemas de la 0.2: falta que Rohin los confirme.",
+  "ranuras_inicio": 2,
+  "ranuras_total": 6,
+  "ranuras_compra": [
+   {
+    "especies": 3,
+    "creditos": 300
+   },
+   {
+    "cepas": 8,
+    "creditos": 600
+   }
+  ],
+  "auto_placas_por_nivel": [
+   2,
+   4,
+   6
+  ],
+  "vinculo_xp_medio": 5,
+  "comodidad_zona": 0.9,
+  "comodidad_comida": 40.0,
+  "conteos_por_dia": 3,
+  "conteo_premio": [
+   5,
+   3
+  ]
+ },
+ "equipment": {
+  "incubadora": {
+   "niveles": 3,
+   "efecto": "Mantiene la temperatura y protege de los imprevistos",
+   "por_nivel": [
+    "Mantiene la temperatura que elijas.",
+    "Aguanta las olas de calor.",
+    "Aguanta también los apagones."
+   ]
+  },
+  "agitador": {
+   "por_nivel": [
+    "Oxigena solo 2 placas.",
+    "Oxigena solo 4 placas.",
+    "Oxigena solo 6 placas."
+   ]
+  },
+  "lampara": {
+   "por_nivel": [
+    "Temporizador para 2 placas.",
+    "Temporizador para 4 placas.",
+    "Temporizador para 6 placas."
+   ]
+  },
+  "dosificador": {
+   "efecto": "Corrige la acidez una vez al día",
+   "por_nivel": [
+    "Corrige el pH de 2 placas cada día.",
+    "Corrige el pH de 4 placas cada día.",
+    "Corrige el pH de 6 placas cada día."
+   ]
+  },
+  "bomba": {
+   "por_nivel": [
+    "Alimenta 2 placas cada día.",
+    "Alimenta 4 placas cada día.",
+    "Alimenta 6 placas cada día."
+   ]
+  },
+  "campana": {
+   "efecto": "Evita contaminaciones",
+   "por_nivel": [
+    "Evita 3 de cada 10 contaminaciones.",
+    "Evita 6 de cada 10 contaminaciones.",
+    "Evita 9 de cada 10 contaminaciones."
+   ]
+  },
+  "refrigerador": {
+   "efecto": "Pausa una placa a 4 °C",
+   "por_nivel": [
+    "Pausa una placa hasta 3 días a 4 °C.",
+    "Pausa una placa hasta 7 días a 4 °C."
+   ]
+  },
+  "microscopio": {
+   "efecto": "Más aumento, luces y tinciones",
+   "nivel_inicial": 1,
+   "por_nivel": [
+    "Objetivos 10x y 40x, luz blanca, conteo de células y modo foto.",
+    "Objetivo 100x y tinción de Gram.",
+    "Campo oscuro y tinción de esporas.",
+    "Fluorescencia azul y verde."
+   ]
+  },
+  "camara": {
+   "niveles": 1,
+   "efecto": "Marcos para tus fotos",
+   "por_nivel": [
+    "Marcos para las fotos del microscopio."
+   ]
+  }
+ },
+ "equipment_orden": [
+  "incubadora",
+  "agitador",
+  "lampara",
+  "dosificador",
+  "bomba",
+  "campana",
+  "refrigerador",
+  "microscopio",
+  "camara"
+ ]
+}

@@ -1,18 +1,394 @@
 [
- {"id": "atl_b_subtilis", "titulo": "Bacilo del heno", "subtitulo": "Bacillus subtilis", "como": "Guarda una lámina en el microscopio con esta especie.", "texto": "Bacteria Gram positiva con forma de bastón y flagelos repartidos por toda la superficie (perítricos). Vive en el suelo y en las plantas. Cuando le faltan nutrientes forma una endospora: una estructura muy resistente al calor y a la sequía que puede esperar años hasta volver a germinar."},
- {"id": "atl_s_cerevisiae", "titulo": "Levadura de pan", "subtitulo": "Saccharomyces cerevisiae", "como": "Guarda una lámina en el microscopio con esta especie.", "texto": "Hongo unicelular que se reproduce por gemación: a la célula madre le sale un brote que crece y se separa. Sin oxígeno fermenta los azúcares y produce etanol y CO2; ese gas es el que esponja el pan. No tiene flagelos: no nada."},
- {"id": "atl_c_reinhardtii", "titulo": "Alga de dos flagelos", "subtitulo": "Chlamydomonas reinhardtii", "como": "Guarda una lámina en el microscopio con esta especie.", "texto": "Alga verde de una sola célula con un cloroplasto en forma de copa y dos flagelos con los que nada como si hiciera brazada. Una mancha ocular (estigma) detecta la luz y le permite nadar hacia ella: eso se llama fototaxis."},
- {"id": "atl_a_fischeri", "titulo": "Vibrio luminoso", "subtitulo": "Aliivibrio fischeri", "como": "Guarda una lámina en el microscopio con esta especie.", "texto": "Bacteria marina con forma de coma que vive en simbiosis con el calamar hawaiano Euprymna scolopes, al que le da luz. Solo produce luz cuando hay muchas células juntas: cada una libera una señal química y, al acumularse, se encienden los genes lux."},
- {"id": "atl_cardinal", "titulo": "Temperatura mínima, óptima y máxima", "subtitulo": "Modelo cardinal", "como": "Abre la pantalla Medio por primera vez.", "texto": "Cada microorganismo crece entre una temperatura mínima y una máxima, y más rápido cerca de su óptima. El modelo cardinal describe esa curva con solo tres números. El mismo modelo sirve para el pH. Fuera del rango no crece."},
- {"id": "atl_monod", "titulo": "Comer más no siempre es crecer más", "subtitulo": "Ecuación de Monod", "como": "Alimenta a tu cultivo por primera vez.", "texto": "El ritmo de crecimiento sube con la cantidad de nutrientes, pero se satura: con mucho alimento la célula ya crece a su máxima velocidad. En Petri se usa f(S) = S / (10 + S)."},
- {"id": "atl_curva", "titulo": "La curva de crecimiento", "subtitulo": "Fases de un cultivo", "como": "Llega a la etapa Microcolonia.", "texto": "Un cultivo pasa por una fase de adaptación, una fase exponencial en la que cada célula se divide en dos una y otra vez, una fase estacionaria cuando se acaban los nutrientes o se acumulan desechos, y finalmente una fase de muerte. En Petri tu cultivo nunca muere: entra en latencia."},
- {"id": "atl_endospora", "titulo": "Endosporas", "subtitulo": "Latencia en Bacillus", "como": "Vive una esporulación o una latencia con el bacilo del heno.", "texto": "Ante el estrés, Bacillus subtilis forma dentro de la célula una espora con capas protectoras y muy poca agua. Resiste calor, desecación y radiación. Cuando las condiciones mejoran, germina y vuelve a ser una célula activa."},
- {"id": "atl_latencia", "titulo": "Dormir no es morir", "subtitulo": "Latencia", "como": "Tu cultivo entra en latencia por primera vez.", "texto": "Muchos microorganismos sobreviven a las malas condiciones bajando su actividad al mínimo: endosporas, quistes, ascosporas, cigosporas o simplemente fase estacionaria. Al restablecer el medio vuelven a crecer."},
- {"id": "atl_asepsia", "titulo": "Técnica aséptica", "subtitulo": "Resembrar sin contaminar", "como": "Resiembra por primera vez.", "texto": "Para pasar un cultivo a medio nuevo se toma una muestra con un asa estéril y se estría sobre el agar. El asa se esteriliza al rojo en la llama, por eso hay que esperar a que se enfríe y no tocar nada caliente ni sucio antes de estriar."},
- {"id": "atl_penicilina", "titulo": "El moho que cambió la medicina", "subtitulo": "Descubrimiento de la penicilina", "como": "Aparece moho en tu placa.", "texto": "En 1928 Alexander Fleming notó que alrededor de un moho Penicillium que había contaminado una placa no crecían las bacterias. De ese moho salió la penicilina, el primer antibiótico usado de forma masiva."},
- {"id": "atl_fagos", "titulo": "Virus que comen bacterias", "subtitulo": "Bacteriófagos", "como": "Un bacteriófago ataca tu colonia.", "texto": "Los bacteriófagos son virus que infectan bacterias. En una placa se ven como calvas transparentes donde las bacterias fueron destruidas. Hoy se estudian como terapia contra infecciones resistentes a antibióticos."},
- {"id": "atl_quorum", "titulo": "Hablar con moléculas", "subtitulo": "Detección de quórum", "como": "Fotografía a A. fischeri brillando a oscuras.", "texto": "Las bacterias liberan pequeñas moléculas señal. Cuando la colonia es densa, la señal se acumula y activa genes en todas las células a la vez. Así A. fischeri solo gasta energía en brillar cuando son suficientes para que se note."},
- {"id": "atl_criopreservacion", "titulo": "Un banco a -80 °C", "subtitulo": "Criopreservación", "como": "Criopreserva tu primera colonia madura.", "texto": "Los laboratorios guardan sus cepas congeladas a -80 °C, normalmente con glicerol para que los cristales de hielo no rompan las células. Así una cepa puede guardarse durante años y revivirse cuando se necesite."},
- {"id": "atl_oxigeno", "titulo": "¿Quién necesita oxígeno?", "subtitulo": "Aerobios y facultativos", "como": "Agita tu placa por primera vez.", "texto": "Los aerobios necesitan oxígeno para crecer. Los anaerobios facultativos crecen mejor con él pero pueden vivir sin él. Los aerotolerantes no lo usan, aunque lo toleran."},
- {"id": "atl_fototaxis", "titulo": "Nadar hacia la luz", "subtitulo": "Fototaxis", "como": "Completa el proyecto Fototaxis.", "texto": "Chlamydomonas detecta la luz con su estigma y ajusta el batido de sus dos flagelos para orientarse. Así llega a donde puede hacer más fotosíntesis."}
+ {
+  "id": "atl_b_subtilis",
+  "titulo": "Bacilo del heno",
+  "subtitulo": "Bacillus subtilis",
+  "como": "Guarda una lámina en el microscopio con esta especie.",
+  "texto": "Bacteria Gram positiva con forma de bastón y flagelos repartidos por toda la superficie (perítricos). Vive en el suelo y en las plantas. Cuando le faltan nutrientes forma una endospora: una estructura muy resistente al calor y a la sequía que puede esperar años hasta volver a germinar.",
+  "tipo": "organismo",
+  "corto": "Bacilo del heno",
+  "pista": "Primero hay que tenerla en una placa: puedes sembrarla desde la incubadora.",
+  "relacionadas": [
+   "atl_endospora",
+   "atl_latencia"
+  ]
+ },
+ {
+  "id": "atl_s_cerevisiae",
+  "titulo": "Levadura de pan",
+  "subtitulo": "Saccharomyces cerevisiae",
+  "como": "Guarda una lámina en el microscopio con esta especie.",
+  "texto": "Hongo unicelular que se reproduce por gemación: a la célula madre le sale un brote que crece y se separa. Sin oxígeno fermenta los azúcares y produce etanol y CO2; ese gas es el que esponja el pan. No tiene flagelos: no nada.",
+  "tipo": "organismo",
+  "corto": "Levadura de pan",
+  "pista": "Primero hay que tenerla en una placa: puedes sembrarla desde la incubadora.",
+  "relacionadas": [
+   "atl_oxigeno",
+   "atl_monod"
+  ]
+ },
+ {
+  "id": "atl_c_reinhardtii",
+  "titulo": "Alga de dos flagelos",
+  "subtitulo": "Chlamydomonas reinhardtii",
+  "como": "Guarda una lámina en el microscopio con esta especie.",
+  "texto": "Alga verde de una sola célula con un cloroplasto en forma de copa y dos flagelos con los que nada como si hiciera brazada. Una mancha ocular (estigma) detecta la luz y le permite nadar hacia ella: eso se llama fototaxis.",
+  "tipo": "organismo",
+  "corto": "Alga de dos flagelos",
+  "pista": "Primero hay que tenerla en una placa: puedes sembrarla desde la incubadora.",
+  "relacionadas": [
+   "atl_fototaxis",
+   "atl_volvox"
+  ]
+ },
+ {
+  "id": "atl_a_fischeri",
+  "titulo": "Vibrio luminoso",
+  "subtitulo": "Aliivibrio fischeri",
+  "como": "Guarda una lámina en el microscopio con esta especie.",
+  "texto": "Bacteria marina con forma de coma que vive en simbiosis con el calamar hawaiano Euprymna scolopes, al que le da luz. Solo produce luz cuando hay muchas células juntas: cada una libera una señal química y, al acumularse, se encienden los genes lux.",
+  "tipo": "organismo",
+  "corto": "Vibrio luminoso",
+  "pista": "Primero hay que tenerla en una placa: puedes sembrarla desde la incubadora.",
+  "relacionadas": [
+   "atl_quorum",
+   "atl_oxigeno"
+  ]
+ },
+ {
+  "id": "atl_e_coli",
+  "titulo": "E. coli de laboratorio",
+  "subtitulo": "Escherichia coli K-12",
+  "como": "Guarda una lámina en el microscopio con esta especie.",
+  "texto": "Bacteria Gram negativa con forma de bastón. Sus parientes silvestres viven en el intestino, pero la cepa K-12 es inofensiva y lleva un siglo en los laboratorios. En buenas condiciones se divide cada 20 minutos y acepta plásmidos con facilidad: pequeños anillos de ADN extra. Así se fabrica, por ejemplo, la insulina para personas con diabetes.",
+  "tipo": "organismo",
+  "corto": "E. coli de laboratorio",
+  "pista": "Primero hay que tenerla en una placa: esta especie llega en una versión futura.",
+  "relacionadas": [
+   "atl_curva",
+   "atl_fagos"
+  ]
+ },
+ {
+  "id": "atl_l_plantarum",
+  "titulo": "Lactobacilo del pepinillo",
+  "subtitulo": "Lactiplantibacillus plantarum",
+  "como": "Guarda una lámina en el microscopio con esta especie.",
+  "texto": "Bacteria Gram positiva con forma de bastón que convierte el azúcar en ácido láctico. Ese ácido baja el pH y frena a otros microbios: por eso conserva los pepinillos, el chucrut, el kimchi y la masa madre. No usa oxígeno, aunque lo tolera (aerotolerante). Hasta 2020 se llamaba Lactobacillus plantarum.",
+  "tipo": "organismo",
+  "corto": "Lactobacilo del pepinillo",
+  "pista": "Primero hay que tenerla en una placa: esta especie llega en una versión futura.",
+  "relacionadas": [
+   "atl_oxigeno",
+   "atl_monod"
+  ]
+ },
+ {
+  "id": "atl_h_salinarum",
+  "titulo": "Arquea de las salinas",
+  "subtitulo": "Halobacterium salinarum",
+  "como": "Guarda una lámina en el microscopio con esta especie.",
+  "texto": "No es una bacteria: es una arquea, otro dominio de la vida. Vive en salinas con 20 a 25 % de sal, y en agua dulce revienta. Su membrana púrpura tiene bacteriorrodopsina, una proteína que usa la luz para producir energía. Sus pigmentos rojos son los que pintan de rosa algunas salinas.",
+  "tipo": "organismo",
+  "corto": "Arquea de las salinas",
+  "pista": "Primero hay que tenerla en una placa: esta especie llega en una versión futura.",
+  "relacionadas": [
+   "atl_spirulina",
+   "atl_cardinal"
+  ]
+ },
+ {
+  "id": "atl_spirulina",
+  "titulo": "Espirulina",
+  "subtitulo": "Limnospira platensis",
+  "como": "Guarda una lámina en el microscopio con esta especie.",
+  "texto": "Cianobacteria que forma filamentos en espiral y hace fotosíntesis. Vive en lagos muy alcalinos, con pH cercano a 10. Los mexicas la recogían del lago de Texcoco y la comían como tecuitlatl. Su pigmento azul, la ficocianina, se usa hoy como colorante de alimentos.",
+  "tipo": "organismo",
+  "corto": "Espirulina",
+  "pista": "Primero hay que tenerla en una placa: esta especie llega en una versión futura.",
+  "relacionadas": [
+   "atl_h_salinarum",
+   "atl_fototaxis"
+  ]
+ },
+ {
+  "id": "atl_euglena",
+  "titulo": "Euglena",
+  "subtitulo": "Euglena gracilis",
+  "como": "Guarda una lámina en el microscopio con esta especie.",
+  "texto": "Protista de una sola célula que no se decide entre planta y animal. Con luz hace fotosíntesis con sus cloroplastos; a oscuras se alimenta de materia orgánica: es mixótrofa. Una mancha roja, el estigma, le ayuda a encontrar la luz. Como no tiene pared rígida, cambia de forma mientras se mueve.",
+  "tipo": "organismo",
+  "corto": "Euglena",
+  "pista": "Primero hay que tenerla en una placa: esta especie llega en una versión futura.",
+  "relacionadas": [
+   "atl_fototaxis",
+   "atl_paramecium"
+  ]
+ },
+ {
+  "id": "atl_paramecium",
+  "titulo": "Paramecio",
+  "subtitulo": "Paramecium caudatum",
+  "como": "Guarda una lámina en el microscopio con esta especie.",
+  "texto": "Protista con forma de zapatilla cubierto de miles de cilios, pelitos que baten como remos. Por un surco que funciona como boca atrapa bacterias y las digiere en vacuolas. Unas vacuolas en forma de estrella sacan el agua que le sobra para no reventar. Tiene dos núcleos: uno grande para el día a día y uno pequeño para reproducirse.",
+  "tipo": "organismo",
+  "corto": "Paramecio",
+  "pista": "Primero hay que tenerla en una placa: esta especie llega en una versión futura.",
+  "relacionadas": [
+   "atl_euglena",
+   "atl_physarum"
+  ]
+ },
+ {
+  "id": "atl_streptomyces",
+  "titulo": "Estreptomiceto",
+  "subtitulo": "Streptomyces coelicolor",
+  "como": "Guarda una lámina en el microscopio con esta especie.",
+  "texto": "Bacteria del suelo que crece en filamentos ramificados, como un hongo, y suelta esporas al aire. El olor a tierra mojada después de la lluvia viene de la geosmina que producen bacterias como ella. Su nombre significa «color de cielo» por su pigmento azul, que también es un antibiótico. Muchos antibióticos que usamos vienen de este género.",
+  "tipo": "organismo",
+  "corto": "Estreptomiceto",
+  "pista": "Primero hay que tenerla en una placa: esta especie llega en una versión futura.",
+  "relacionadas": [
+   "atl_penicilina",
+   "atl_latencia"
+  ]
+ },
+ {
+  "id": "atl_janthinobacterium",
+  "titulo": "Bacteria violeta del frío",
+  "subtitulo": "Janthinobacterium lividum",
+  "como": "Guarda una lámina en el microscopio con esta especie.",
+  "texto": "Bacteria Gram negativa del suelo y del agua fría. Produce violaceína, un pigmento morado que la protege. Sigue creciendo dentro del refrigerador: es psicrotolerante. Vive en la piel de algunos anfibios y los ayuda a defenderse de un hongo que está acabando con ranas en todo el mundo.",
+  "tipo": "organismo",
+  "corto": "Bacteria violeta del frío",
+  "pista": "Primero hay que tenerla en una placa: esta especie llega en una versión futura.",
+  "relacionadas": [
+   "atl_cardinal",
+   "atl_t_aquaticus"
+  ]
+ },
+ {
+  "id": "atl_t_aquaticus",
+  "titulo": "Bacteria de aguas termales",
+  "subtitulo": "Thermus aquaticus",
+  "como": "Guarda una lámina en el microscopio con esta especie.",
+  "texto": "Bacteria Gram negativa que vive en aguas termales y crece mejor a 70 °C. Se descubrió en el parque Yellowstone a finales de los años sesenta. Su enzima, la polimerasa Taq, copia ADN sin romperse con el calor. Gracias a ella existe la PCR, la técnica que hace millones de copias de ADN en un par de horas.",
+  "tipo": "organismo",
+  "corto": "Bacteria de aguas termales",
+  "pista": "Primero hay que tenerla en una placa: esta especie llega en una versión futura.",
+  "relacionadas": [
+   "atl_cardinal",
+   "atl_janthinobacterium"
+  ]
+ },
+ {
+  "id": "atl_deinococcus",
+  "titulo": "Bacteria indestructible",
+  "subtitulo": "Deinococcus radiodurans",
+  "como": "Guarda una lámina en el microscopio con esta especie.",
+  "texto": "Bacteria que forma grupos de cuatro células, llamados tétradas, y colonias rosadas. Se descubrió en 1956 en una lata de carne que habían intentado esterilizar con radiación. Resiste unas mil veces la dosis que mataría a una persona, porque guarda varias copias de su ADN y lo repara como un rompecabezas.",
+  "tipo": "organismo",
+  "corto": "Bacteria indestructible",
+  "pista": "Primero hay que tenerla en una placa: esta especie llega en una versión futura.",
+  "relacionadas": [
+   "atl_latencia",
+   "atl_endospora"
+  ]
+ },
+ {
+  "id": "atl_volvox",
+  "titulo": "Volvox",
+  "subtitulo": "Volvox carteri",
+  "como": "Guarda una lámina en el microscopio con esta especie.",
+  "texto": "Alga verde que forma una esfera de miles de células, cada una con dos flagelos hacia afuera. La esfera gira mientras nada hacia la luz. Adentro crecen colonias hijas que un día rompen la esfera madre y salen. Es un modelo para entender cómo surgió la vida multicelular. Leeuwenhoek ya la dibujó en 1700.",
+  "tipo": "organismo",
+  "corto": "Volvox",
+  "pista": "Primero hay que tenerla en una placa: esta especie llega en una versión futura.",
+  "relacionadas": [
+   "atl_c_reinhardtii",
+   "atl_fototaxis"
+  ]
+ },
+ {
+  "id": "atl_physarum",
+  "titulo": "Moho mucilaginoso",
+  "subtitulo": "Physarum polycephalum",
+  "como": "Guarda una lámina en el microscopio con esta especie.",
+  "texto": "No es un hongo ni un moho de verdad: es un amebozoo. Su plasmodio amarillo es una sola célula gigante con millones de núcleos que fluye por el agar. Sin cerebro, encuentra el camino más corto en un laberinto para llegar a la avena. Si se seca, forma un esclerocio duro y espera.",
+  "tipo": "organismo",
+  "corto": "Moho mucilaginoso",
+  "pista": "Primero hay que tenerla en una placa: esta especie llega en una versión futura.",
+  "relacionadas": [
+   "atl_latencia",
+   "atl_paramecium"
+  ]
+ },
+ {
+  "id": "atl_cardinal",
+  "titulo": "Temperatura mínima, óptima y máxima",
+  "subtitulo": "Modelo cardinal",
+  "como": "Abre la pantalla Medio por primera vez.",
+  "texto": "Cada microorganismo crece entre una temperatura mínima y una máxima, y más rápido cerca de su óptima. El modelo cardinal describe esa curva con solo tres números. El mismo modelo sirve para el pH. Fuera del rango no crece.",
+  "tipo": "concepto",
+  "corto": "Temperatura",
+  "pista": "Cada especie tiene su propia zona verde.",
+  "relacionadas": [
+   "atl_monod",
+   "atl_curva"
+  ]
+ },
+ {
+  "id": "atl_monod",
+  "titulo": "Comer más no siempre es crecer más",
+  "subtitulo": "Ecuación de Monod",
+  "como": "Alimenta a tu cultivo por primera vez.",
+  "texto": "El ritmo de crecimiento sube con la cantidad de nutrientes, pero se satura: con mucho alimento la célula ya crece a su máxima velocidad. En Petri se usa f(S) = S / (10 + S).",
+  "tipo": "concepto",
+  "corto": "Monod",
+  "pista": "Nadie crece con el plato vacío.",
+  "relacionadas": [
+   "atl_curva",
+   "atl_cardinal"
+  ]
+ },
+ {
+  "id": "atl_curva",
+  "titulo": "La curva de crecimiento",
+  "subtitulo": "Fases de un cultivo",
+  "como": "Llega a la etapa Microcolonia.",
+  "texto": "Un cultivo pasa por una fase de adaptación, una fase exponencial en la que cada célula se divide en dos una y otra vez, una fase estacionaria cuando se acaban los nutrientes o se acumulan desechos, y finalmente una fase de muerte. En Petri tu cultivo nunca muere: entra en latencia.",
+  "tipo": "concepto",
+  "corto": "Curva de crecimiento",
+  "pista": "Las primeras duplicaciones son las que más se notan.",
+  "relacionadas": [
+   "atl_monod",
+   "atl_latencia"
+  ]
+ },
+ {
+  "id": "atl_endospora",
+  "titulo": "Endosporas",
+  "subtitulo": "Latencia en Bacillus",
+  "como": "Vive una esporulación o una latencia con el bacilo del heno.",
+  "texto": "Ante el estrés, Bacillus subtilis forma dentro de la célula una espora con capas protectoras y muy poca agua. Resiste calor, desecación y radiación. Cuando las condiciones mejoran, germina y vuelve a ser una célula activa.",
+  "tipo": "concepto",
+  "corto": "Endosporas",
+  "pista": "El bacilo del heno guarda un truco para los días difíciles.",
+  "relacionadas": [
+   "atl_b_subtilis",
+   "atl_latencia"
+  ]
+ },
+ {
+  "id": "atl_latencia",
+  "titulo": "Dormir no es morir",
+  "subtitulo": "Latencia",
+  "como": "Tu cultivo entra en latencia por primera vez.",
+  "texto": "Muchos microorganismos sobreviven a las malas condiciones bajando su actividad al mínimo: endosporas, quistes, ascosporas, cigosporas o simplemente fase estacionaria. Al restablecer el medio vuelven a crecer.",
+  "tipo": "concepto",
+  "corto": "Latencia",
+  "pista": "Algunos microbios saben esperar.",
+  "relacionadas": [
+   "atl_endospora",
+   "atl_curva"
+  ]
+ },
+ {
+  "id": "atl_asepsia",
+  "titulo": "Técnica aséptica",
+  "subtitulo": "Resembrar sin contaminar",
+  "como": "Resiembra por primera vez.",
+  "texto": "Para pasar un cultivo a medio nuevo se toma una muestra con un asa estéril y se estría sobre el agar. El asa se esteriliza al rojo en la llama, por eso hay que esperar a que se enfríe y no tocar nada caliente ni sucio antes de estriar.",
+  "tipo": "concepto",
+  "corto": "Asepsia",
+  "pista": "El asa se quema antes de usarse, y no es por enojo.",
+  "relacionadas": [
+   "atl_penicilina",
+   "atl_fagos"
+  ]
+ },
+ {
+  "id": "atl_penicilina",
+  "titulo": "El moho que cambió la medicina",
+  "subtitulo": "Descubrimiento de la penicilina",
+  "como": "Aparece moho en tu placa.",
+  "texto": "En 1928 Alexander Fleming notó que alrededor de un moho Penicillium que había contaminado una placa no crecían las bacterias. De ese moho salió la penicilina, el primer antibiótico usado de forma masiva.",
+  "tipo": "concepto",
+  "corto": "Penicilina",
+  "pista": "No todos los visitantes de tu placa son malas noticias.",
+  "relacionadas": [
+   "atl_asepsia",
+   "atl_streptomyces"
+  ]
+ },
+ {
+  "id": "atl_fagos",
+  "titulo": "Virus que comen bacterias",
+  "subtitulo": "Bacteriófagos",
+  "como": "Un bacteriófago ataca tu colonia.",
+  "texto": "Los bacteriófagos son virus que infectan bacterias. En una placa se ven como calvas transparentes donde las bacterias fueron destruidas. Hoy se estudian como terapia contra infecciones resistentes a antibióticos.",
+  "tipo": "concepto",
+  "corto": "Bacteriófagos",
+  "pista": "Hay virus que solo persiguen bacterias.",
+  "relacionadas": [
+   "atl_asepsia",
+   "atl_e_coli"
+  ]
+ },
+ {
+  "id": "atl_quorum",
+  "titulo": "Hablar con moléculas",
+  "subtitulo": "Detección de quórum",
+  "como": "Fotografía a A. fischeri brillando a oscuras.",
+  "texto": "Las bacterias liberan pequeñas moléculas señal. Cuando la colonia es densa, la señal se acumula y activa genes en todas las células a la vez. Así A. fischeri solo gasta energía en brillar cuando son suficientes para que se note.",
+  "tipo": "concepto",
+  "corto": "Quórum",
+  "pista": "Cuando son muchas, se ponen de acuerdo. Apaga la luz.",
+  "relacionadas": [
+   "atl_a_fischeri",
+   "atl_curva"
+  ]
+ },
+ {
+  "id": "atl_criopreservacion",
+  "titulo": "Un banco a -80 °C",
+  "subtitulo": "Criopreservación",
+  "como": "Criopreserva tu primera colonia madura.",
+  "texto": "Los laboratorios guardan sus cepas congeladas a -80 °C, normalmente con glicerol para que los cristales de hielo no rompan las células. Así una cepa puede guardarse durante años y revivirse cuando se necesite.",
+  "tipo": "concepto",
+  "corto": "Banco a −80 °C",
+  "pista": "El frío extremo detiene el tiempo.",
+  "relacionadas": [
+   "atl_latencia",
+   "atl_curva"
+  ]
+ },
+ {
+  "id": "atl_oxigeno",
+  "titulo": "¿Quién necesita oxígeno?",
+  "subtitulo": "Aerobios y facultativos",
+  "como": "Agita tu placa por primera vez.",
+  "texto": "Los aerobios necesitan oxígeno para crecer. Los anaerobios facultativos crecen mejor con él pero pueden vivir sin él. Los aerotolerantes no lo usan, aunque lo toleran.",
+  "tipo": "concepto",
+  "corto": "Oxígeno",
+  "pista": "Algunos microbios respiran mejor cuando el medio se mueve.",
+  "relacionadas": [
+   "atl_s_cerevisiae",
+   "atl_monod"
+  ]
+ },
+ {
+  "id": "atl_fototaxis",
+  "titulo": "Nadar hacia la luz",
+  "subtitulo": "Fototaxis",
+  "como": "Completa el proyecto Fototaxis.",
+  "texto": "Chlamydomonas detecta la luz con su estigma y ajusta el batido de sus dos flagelos para orientarse. Así llega a donde puede hacer más fotosíntesis.",
+  "tipo": "concepto",
+  "corto": "Fototaxis",
+  "pista": "Hay un alga que sigue tu dedo.",
+  "relacionadas": [
+   "atl_c_reinhardtii",
+   "atl_euglena"
+  ]
+ }
 ]

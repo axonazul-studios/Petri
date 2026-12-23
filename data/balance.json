@@ -81,5 +81,31 @@
  "fago_factor": 0.5,
  "moho_desechos_h": 1.0,
  "desecacion_nutrientes": -30.0,
- "esporulacion_horas": 2.0
+ "esporulacion_horas": 2.0,
+ "_nota_0.2": "Valores provisionales de la propuesta de sistemas de la 0.2: falta que Rohin los confirme.",
+ "ranuras_inicio": 2,
+ "ranuras_total": 6,
+ "ranuras_compra": [
+  {
+   "especies": 3,
+   "creditos": 300
+  },
+  {
+   "cepas": 8,
+   "creditos": 600
+  }
+ ],
+ "auto_placas_por_nivel": [
+  2,
+  4,
+  6
+ ],
+ "vinculo_xp_medio": 5,
+ "comodidad_zona": 0.9,
+ "comodidad_comida": 40.0,
+ "conteos_por_dia": 3,
+ "conteo_premio": [
+  5,
+  3
+ ]
 }

@@ -21,3 +21,15 @@ signal plate_created
 signal pet_feedback(kind: String)
 @warning_ignore("unused_signal")
 signal tutorial_changed(step: int)
+@warning_ignore("unused_signal")
+signal offline_report(report: Dictionary)
+@warning_ignore("unused_signal")
+signal navigate(screen: String, args: Dictionary)
+@warning_ignore("unused_signal")
+signal go_back
+@warning_ignore("unused_signal")
+signal lab_tutorial_changed(step: int)
+@warning_ignore("unused_signal")
+signal request_new_plate
+@warning_ignore("unused_signal")
+signal atlas_moment(id: String)

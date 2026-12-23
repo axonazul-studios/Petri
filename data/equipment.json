@@ -2,64 +2,107 @@
  {
   "id": "incubadora",
   "nombre": "Incubadora",
-  "niveles": 5,
-  "efecto": "Mantiene la temperatura; niveles 2–5 resisten apagones y olas de calor",
-  "nivel_inicial": 1
+  "niveles": 3,
+  "efecto": "Mantiene la temperatura y protege de los imprevistos",
+  "nivel_inicial": 1,
+  "por_nivel": [
+   "Mantiene la temperatura que elijas.",
+   "Aguanta las olas de calor.",
+   "Aguanta también los apagones."
+  ]
  },
  {
   "id": "agitador",
   "nombre": "Agitador orbital",
   "niveles": 3,
   "efecto": "Oxigena solo cada 8 h",
-  "nivel_inicial": 0
+  "nivel_inicial": 0,
+  "por_nivel": [
+   "Oxigena solo 2 placas.",
+   "Oxigena solo 4 placas.",
+   "Oxigena solo 6 placas."
+  ]
  },
  {
   "id": "lampara",
   "nombre": "Lámpara con temporizador",
   "niveles": 3,
   "efecto": "Ciclo de luz automático",
-  "nivel_inicial": 0
+  "nivel_inicial": 0,
+  "por_nivel": [
+   "Temporizador para 2 placas.",
+   "Temporizador para 4 placas.",
+   "Temporizador para 6 placas."
+  ]
  },
  {
   "id": "dosificador",
   "nombre": "Dosificador de pH",
   "niveles": 3,
-  "efecto": "Corrige el pH una vez al día",
-  "nivel_inicial": 0
+  "efecto": "Corrige la acidez una vez al día",
+  "nivel_inicial": 0,
+  "por_nivel": [
+   "Corrige el pH de 2 placas cada día.",
+   "Corrige el pH de 4 placas cada día.",
+   "Corrige el pH de 6 placas cada día."
+  ]
  },
  {
   "id": "bomba",
   "nombre": "Bomba de medio",
   "niveles": 3,
   "efecto": "Alimenta una vez al día (no reemplaza las visitas)",
-  "nivel_inicial": 0
+  "nivel_inicial": 0,
+  "por_nivel": [
+   "Alimenta 2 placas cada día.",
+   "Alimenta 4 placas cada día.",
+   "Alimenta 6 placas cada día."
+  ]
  },
  {
   "id": "campana",
   "nombre": "Campana de flujo laminar",
   "niveles": 3,
-  "efecto": "−30/−60/−90 % de contaminación",
-  "nivel_inicial": 0
+  "efecto": "Evita contaminaciones",
+  "nivel_inicial": 0,
+  "por_nivel": [
+   "Evita 3 de cada 10 contaminaciones.",
+   "Evita 6 de cada 10 contaminaciones.",
+   "Evita 9 de cada 10 contaminaciones."
+  ]
  },
  {
   "id": "refrigerador",
   "nombre": "Refrigerador",
   "niveles": 2,
-  "efecto": "Pausa 3 → 7 días (14 con Laboratorio completo)",
-  "nivel_inicial": 1
+  "efecto": "Pausa una placa a 4 °C",
+  "nivel_inicial": 1,
+  "por_nivel": [
+   "Pausa una placa hasta 3 días a 4 °C.",
+   "Pausa una placa hasta 7 días a 4 °C."
+  ]
  },
  {
   "id": "microscopio",
   "nombre": "Microscopio",
   "niveles": 4,
-  "efecto": "40× → 100× → contraste de fases → fluorescencia (ve los genes)",
-  "nivel_inicial": 2
+  "efecto": "Más aumento, luces y tinciones",
+  "nivel_inicial": 1,
+  "por_nivel": [
+   "Objetivos 10x y 40x, luz blanca, conteo de células y modo foto.",
+   "Objetivo 100x y tinción de Gram.",
+   "Campo oscuro y tinción de esporas.",
+   "Fluorescencia azul y verde."
+  ]
  },
  {
   "id": "camara",
   "nombre": "Cámara",
-  "niveles": 2,
-  "efecto": "Láminas con marco editorial (marcadas como ilustración); video corto",
-  "nivel_inicial": 0
+  "niveles": 1,
+  "efecto": "Marcos para tus fotos",
+  "nivel_inicial": 0,
+  "por_nivel": [
+   "Marcos para las fotos del microscopio."
+  ]
  }
 ]

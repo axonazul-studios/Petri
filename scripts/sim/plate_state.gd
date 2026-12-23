@@ -3,6 +3,7 @@ extends RefCounted
 ## Estado completo de una placa (una generación). Sin nodos: serializable a JSON.
 
 const KEYS: Array[String] = [
+	"uid", "slot", "comfort_day",
 	"species_id", "pet_name", "rng_seed", "t_h", "start_hour", "d", "nutrients", "waste",
 	"temp_knob", "ph", "salt", "medium_id", "o2_h", "light_mode", "dormant", "stress_h",
 	"germ_h", "latencies", "in_fridge", "fridge_h", "wrong_medium_h", "bond_xp", "bond_level",
@@ -13,6 +14,9 @@ const KEYS: Array[String] = [
 
 enum Light { OFF, ON, TIMER }
 
+var uid: int = 0  ## identificador único dentro de la partida
+var slot: int = 0  ## ranura de la incubadora (0 a 5)
+var comfort_day: int = -1  ## último día en que dio el Vínculo del medio al 100 %
 var species_id: String = ""
 var pet_name: String = ""
 var rng_seed: int = 1

@@ -13,6 +13,7 @@ var project_order: Array[String] = []
 var mutations: Dictionary = {}
 var atlas: Dictionary = {}
 var atlas_order: Array[String] = []
+var guide: Dictionary = {}  ## especie -> ficha de cuidados
 
 
 func _ready() -> void:
@@ -36,6 +37,8 @@ func _ready() -> void:
 	for a: Dictionary in _load_list("res://data/atlas.json"):
 		atlas[a["id"]] = a
 		atlas_order.append(str(a["id"]))
+	for g: Dictionary in _load_list("res://data/guide.json"):
+		guide[g["id"]] = g
 
 
 func _load(path: String) -> Dictionary:
@@ -84,6 +87,11 @@ func medium_name(id: String) -> String:
 func stage_name(stage: int) -> String:
 	var names: Array = balance["nombres_etapa"]
 	return str(names[clampi(stage, 1, 5) - 1])
+
+
+## Láminas de un tipo ("organismo" o "concepto"), en orden.
+func atlas_ids(kind: String) -> Array[String]:
+	return atlas_order.filter(func(id: String) -> bool: return str(atlas[id].get("tipo", "")) == kind)
 
 
 func equipment_cost(next_level: int) -> int:

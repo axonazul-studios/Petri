@@ -248,6 +248,12 @@ def dump(name, data):
     (OUT / name).write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
+# Cambios de la 0.2 que no están en el GDD (ranuras, microscopio por niveles, conteo…).
+AJUSTES = json.loads((Path(__file__).resolve().parent / "ajustes_0_2.json").read_text(encoding="utf-8"))
+balance.update(AJUSTES["balance"])
+por_id = {e["id"]: e for e in equipment}
+equipment = [{**por_id.get(i, {}), **AJUSTES["equipment"][i]} for i in AJUSTES["equipment_orden"]]
+
 dump("species.json", species)
 dump("media.json", media)
 dump("equipment.json", equipment)

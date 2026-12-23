@@ -1,0 +1,187 @@
+[
+ {
+  "id": "b_subtilis",
+  "mascota": "Heno",
+  "chips": [
+   "37 °C",
+   "LB",
+   "agitar"
+  ],
+  "medio": [
+   "LB",
+   "El caldo de casi todas las bacterias."
+  ],
+  "temperatura": [
+   "Le encanta 37 °C",
+   "Crece entre 11 y 52 °C."
+  ],
+  "ph": [
+   "Neutro, 7,0",
+   "Aguanta de 5,5 a 8,5."
+  ],
+  "sal": [
+   "No la necesita",
+   "Tolera hasta 7 % (dato por verificar)."
+  ],
+  "oxigeno": [
+   "Prefiere tenerlo",
+   "Crece con o sin él; agitar la placa le ayuda."
+  ],
+  "luz": [
+   "No la necesita",
+   ""
+  ],
+  "ritmo": [
+   "Se duplica cada 6 h de juego",
+   "En la vida real, cada 30 min. Con 2 visitas al día crece casi a su máximo."
+  ],
+  "descuido": [
+   "Forma endosporas y se duerme",
+   "Con medio fresco revive. Es la más resistente de todas."
+  ],
+  "errores": [
+   "Dejarla fría: debajo de 20 °C crece muy lento.",
+   "Olvidar el alimento en la fase exponencial, que es cuando más come."
+  ],
+  "dato": "Vive en el suelo y en el pasto; por eso se le llama bacilo del heno."
+ },
+ {
+  "id": "s_cerevisiae",
+  "mascota": "Levadura",
+  "chips": [
+   "30 °C",
+   "YPD",
+   "ácido suave"
+  ],
+  "medio": [
+   "YPD",
+   "Rico en azúcar, hecho para levaduras."
+  ],
+  "temperatura": [
+   "Le encanta 30 °C",
+   "Crece entre 5 y 40 °C."
+  ],
+  "ph": [
+   "Ácido suave, 5,0",
+   "Aguanta de 3,0 a 7,5."
+  ],
+  "sal": [
+   "No la necesita",
+   "Tolera hasta 8 %."
+  ],
+  "oxigeno": [
+   "Crece con o sin él",
+   "Sin oxígeno fermenta y hace burbujas de CO₂."
+  ],
+  "luz": [
+   "No la necesita",
+   ""
+  ],
+  "ritmo": [
+   "Se duplica cada 7,5 h de juego",
+   "En la vida real, cada 90 min."
+  ],
+  "descuido": [
+   "Forma ascosporas y espera",
+   "Despierta cuando le das medio fresco."
+  ],
+  "errores": [
+   "Ponerle el pH neutro de las bacterias: le gusta más ácido.",
+   "Calentarla a 37 °C como al bacilo: pasa de su punto ideal."
+  ],
+  "dato": "Se reproduce por gemación: a la célula le sale un brote que crece y se separa."
+ },
+ {
+  "id": "c_reinhardtii",
+  "mascota": "Alga",
+  "chips": [
+   "25 °C",
+   "TAP",
+   "luz 12 h"
+  ],
+  "medio": [
+   "TAP",
+   "Pensado para algas verdes."
+  ],
+  "temperatura": [
+   "Le encanta 25 °C",
+   "Crece entre 15 y 35 °C."
+  ],
+  "ph": [
+   "Neutro, 7,0",
+   "Aguanta de 5,5 a 8,5."
+  ],
+  "sal": [
+   "Casi nada",
+   "Más de 0,5 % la estresa."
+  ],
+  "oxigeno": [
+   "Lo necesita",
+   "Agita la placa cuando le falte aire."
+  ],
+  "luz": [
+   "Sí: 12 h de luz y 12 h de oscuridad",
+   "Hace fotosíntesis."
+  ],
+  "ritmo": [
+   "Se duplica cada 10,5 h de juego",
+   "En la vida real, cada 8 h. Es la más lenta de las cuatro: paciencia."
+  ],
+  "descuido": [
+   "Forma una cigospora y espera",
+   "Es una cápsula resistente; despierta cuando la cuidas."
+  ],
+  "errores": [
+   "Dejarla a oscuras.",
+   "Subirle la sal.",
+   "Calentarla como a una bacteria."
+  ],
+  "dato": "Nada hacia la luz de tu dedo: eso es fototaxis."
+ },
+ {
+  "id": "a_fischeri",
+  "mascota": "Luz",
+  "chips": [
+   "24 °C",
+   "Medio marino",
+   "sal 2 a 3 %"
+  ],
+  "medio": [
+   "Medio marino",
+   "Con sal como el agua de mar."
+  ],
+  "temperatura": [
+   "Le gusta fresca, 24 °C",
+   "Crece entre 4 y 32 °C."
+  ],
+  "ph": [
+   "Ligeramente básico, 7,5",
+   "Aguanta de 6,0 a 9,0."
+  ],
+  "sal": [
+   "La necesita: entre 2 y 3 %",
+   "Sin sal no crece."
+  ],
+  "oxigeno": [
+   "Crece con o sin él",
+   "Agitar la placa le ayuda."
+  ],
+  "luz": [
+   "No la necesita",
+   "¡Ella la produce!"
+  ],
+  "ritmo": [
+   "Se duplica cada 6,5 h de juego",
+   "En la vida real, cada 45 min."
+  ],
+  "descuido": [
+   "Entra en fase estacionaria",
+   "Deja de crecer hasta que la atiendas."
+  ],
+  "errores": [
+   "Olvidar la sal.",
+   "Ponerla a 37 °C: se pasa de su máximo."
+  ],
+  "dato": "Solo brilla cuando hay muchas células juntas. Apaga la luz cuando la placa esté densa."
+ }
+]
