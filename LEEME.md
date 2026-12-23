@@ -25,7 +25,25 @@ Para evitarlo, agrega en *Settings → Secrets and variables → Actions* dos se
 - `ANDROID_KEYSTORE_BASE64`: el archivo `.keystore` en base64 (alias `petri`).
 - `ANDROID_KEYSTORE_PASSWORD`: su contraseña.
 
-## Qué incluye esta versión (MVP)
+### La 0.2 de prueba es una app aparte
+
+En la rama `v0.2`, `export_presets.cfg` usa otro identificador (`com.axonazul.petri.prueba02`) y otro nombre
+(«Petri 0.2 prueba»), para instalarla junto a la 0.1.4 sin tocar su partida. **Antes de publicar la 0.2 final** hay que
+regresar a `com.axonazul.petri` y «Petri»: así actualiza la app de siempre y conserva la partida (se migra sola).
+
+## Qué agrega la 0.2
+
+- Laboratorio en 3 zonas (Archivo · Mesa · Equipo) con pedestal, incubadora de 6 ranuras y cajón a −80 °C.
+- Varias placas a la vez, con ficha propia; las partidas de la 0.1.4 se convierten solas.
+- Medio con barra de comodidad y peluches; las curvas reales siguen en «Ver datos científicos».
+- Microscopio por niveles: 3 objetivos, 4 luces, tinciones de Gram y esporas, conteo de células y modo foto con galería.
+- Atlas de 28 láminas y Guía de cuidados de 4 especies (textos pendientes de revisión).
+- Avisos discretos, tutorial de 5 pasos y Ajustes con «Modo interactivo».
+
+Pendiente de la 0.2: sonidos y música, editor de decoración, pósteres y colección, los otros estilos, notificaciones y
+confirmar los valores provisionales de `tools/ajustes_0_2.json`.
+
+## Qué incluía la 0.1 (MVP)
 
 - 4 especies del lanzamiento suave: *B. subtilis*, *S. cerevisiae*, *C. reinhardtii* (iniciales) y *A. fischeri* (proyecto «Luz en la oscuridad»).
 - Simulación determinista cada 10 min de juego, también mientras la app está cerrada (máx. 14 días, con protección de reloj).
@@ -41,11 +59,13 @@ Pendiente según el GDD: compras (godot-iap), notificaciones, widget, plásmidos
 
 | Ruta | Contenido |
 | --- | --- |
-| `data/*.json` | Tablas generadas desde el GDD con `python tools/gen_data.py` (no editarlas a mano) + `atlas.json` |
+| `data/*.json` | Tablas generadas desde el GDD con `python tools/gen_data.py` (no editarlas a mano; los cambios de la 0.2 están en `tools/ajustes_0_2.json`) + `atlas.json` y `guide.json` |
 | `scripts/sim/` | `SimCore`, `PlateState`, `Cardinal` (sin nodos, se prueban en modo headless) |
 | `scripts/autoload/` | `Events`, `DataDB`, `GameState`, `SaveManager` |
 | `scripts/ui/` | Pantallas y vistas dibujadas por código |
+| `arte/`, `arte_fuente/` | Dibujos que usa el juego y sus SVG originales |
 | `tests/test_sim.gd` | `godot --headless --path . -s res://tests/test_sim.gd` |
+| `tests/test_estado.tscn` | Placas, guardado, pantallas y toques: `godot --headless --path . res://tests/test_estado.tscn` |
 
 Valores calibrados (marcados `ajuste_` en `balance.json`): factor de oxígeno sin agitar y umbral de resiembra del bot de prueba;
 con ellos la simulación queda dentro de ±0,3 días de la referencia del GDD en 3, 2 y 1 visitas al día.
